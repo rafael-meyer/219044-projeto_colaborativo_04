@@ -1,0 +1,111 @@
+
+This README file was generated on 2025-07-15 by Amanda dos Santos Oliveira
+
+======================
+
+GENERAL INFORMATION
+
+Dataset Title: Social media and streaming services: a cross-sectional study on factors associated with mental health
+Dataset DOI: https://doi.org/10.48331/SCIELODATA.F7C0LM
+
+Principal Investigator/Author Information
+Name: Amanda dos Santos Oliveira 
+ORCID:https://orcid.org/0009-0005-4012-8193
+Institution: Universidade de São Paulo
+Email:as_oliveira@live.com
+
+Co-Investigator/Author Information
+Name:Laysa Fernanda Silva Pedrollo
+ORCID: https://orcid.org/0000-0002-0489-7244
+Institution: Universidade de São Paulo
+Email:laysa.pedrollo@usp.br
+
+Alternate Contact Information
+Name: Kelly Graziani Giacchero Vedana
+ORCID:https://orcid.org/0000-0001-7363-2429
+Institution: Universidade de São Paulo
+Email:kellygiacchero@eerp.usp.br
+
+Data collection date: 2020/03/01 to 2020/12/31
+
+Geographic location of data collection: Ribeirão Preto, São Paulo, Brasil - With virtual data collection  
+
+Funding sources supporting data collection: No funding sources
+
+Keywords: Mental Health; Internet Use; Loneliness; Video-Audio Media; Personal Satisfaction.
+
+===========================
+
+DATA & FILE OVERVIEW
+
+List of Files: Collected data (Banco_de_dados_2020); Code book with the questions that were applied (Code_book_RGENF2024_0115); The pattern that was used with the Variables (Matriz_RGENF2024_0115); The chart with which variables were considered dependent or independet (Variáveis_RGENF2024_0115). 
+
+File sizes and formas:
+Code_book_RGENF2024_0115 - PDF - 196kb
+Variáveis_RGENF2024_0115 - PDF - 143kb
+Banco_de_dados_2020 - CSV - 59kb
+Matriz_RGENF2024_0115 - PDF - 62kb
+
+Related data not included in this data package: It was not included the arquives of single analises of each variable  
+
+===========================
+
+METHODOLOGICAL INFORMATION
+
+Description of methods used for data collection/generation: 
+The data were subjected to descriptive and inferential analysis, with regression model design.
+It was chosed to design the Generalized Additive Models for Location, Scale, and Shape (GAMLSS) regression model. 
+For each outcome, the independent variables to be inserted into the models were selected. This process was performed using the generalized Akaike's Information Criterion (AIC). 
+
+Methods for data processing: With the models designed, the normality of the residuals was assessed using the Shapiro-Wilk test.
+
+Specific instrument or software information needed to interpret the data: The data analises was made using The R program (R Core Team, 2020) version 4.0.1
+
+People involved with sample collection, processing, analysis, and/or submission: The authors - Amanda dos Santos Oliveira; Laysa Fernanda Silva Pedrollo; Kelly Graziani Giacchero Vedana; Aline Conceição Silva. 
+
+===========================
+
+DATA-SPECIFIC INFORMATION FOR: Banco_de_dados_2020 
+
+The code book and Variables (dependente and independente) were attached on the other files. 
+
+Missing data codes: There were the exclusion of 20 forms (19 forms form respondents under the age of 18 and one respondent who lived outside Brazil). 
+
+Specialised formats or other abbreviations used: Does not apply 
+ 
+==========================
+
+SHARING/ACCESS INFORMATION
+
+Licenses/restrictions placed on the data: CCBY
+
+Access conditions: <detail any access restrictions, such as registration or ethical approval requirements>
+
+Links to publications that cite or use the data:
+
+Links to other publicly accessible locations of the data: Does not apply 
+
+Links/relationships to auxiliary datasets: Does not apply
+
+Were the data derived from another source? No
+
+===========================
+
+DOCUMENTATION & SUPPORT
+
+Links to additional documentation: All the documents are attached on https://doi.org/10.48331/SCIELODATA.F7C0LM 
+
+Support information: It can be acessed by contacting the authors 
+
+===========================
+
+PRIVACY & ETHICS INFORMATION
+
+Ethical approvals obtained for data collection: The research was approved by the Research Ethics Committee (CEP) under Protocol no. 3,826,305 and CAAE Protocol no. 18807519.1.0000.5393. All stages were developed according to the ethical precepts of CNS Resolution 466/12.
+
+Privacy considerations: The participants were directed to a virtual questionnarie that the answers were anonymous, only the birth date was used - age was considered a criterion. 
+===========================
+
+PARTICIPANT CONSENT
+
+Details about informed consent: The invitation to the virtual questionnaire contained a brief explanation of the research and a hyperlink to access the online form, with the Free and Informed Consent Form (FICF) available for reading and subsequent agreement. If the FICF was not accepted, the participant was considered to have given up participating in the study.

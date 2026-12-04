@@ -1,0 +1,11 @@
+pandas>=2.2
+numpy>=1.26
+scipy
+scikit-learn>=1.4
+xgboost
+lightgbm
+catboost
+shap
+matplotlib
+tabpfn
+tabicl

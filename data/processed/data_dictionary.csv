@@ -1,0 +1,85 @@
+variable,original_name,dtype,role,description,n_missing
+id,NumID,str,excluded,respondent id (original NumID),0
+collection_dt,Datadecol1,datetime64[us],excluded,response timestamp,0
+birth_date,Datadenasci2,datetime64[us],excluded,date of birth (NaN where typo),12
+sex,Sexo3,str,feature,female/male,4
+state,Estado4,str,excluded,Brazilian state (UF),1
+studies,Estudo5,Int64,feature,"1 = yes, 0 = no",0
+works,Trabalho6,Int64,feature,"1 = yes, 0 = no",0
+study_work_h_week,Horasdia7,float64,feature,hours per week studying/working,1
+has_partner,RelaConj8,Int64,feature,1 = has a partner,1
+lives_alone,Mora9,Int64,feature,1 = lives alone,0
+religious_belief,Crença10,Int64,feature,"1 = yes, 0 = no",0
+physical_activity,Atividade11,Int64,feature,"1 = yes, 0 = no",0
+uses_facebook,Face12,Int64,feature,"1 = yes, 0 = no",0
+uses_instagram,Insta13,Int64,feature,"1 = yes, 0 = no",0
+uses_twitter,Twitter14,Int64,feature,"1 = yes, 0 = no",0
+uses_whatsapp,Whats15,Int64,feature,"1 = yes, 0 = no",0
+uses_dating_apps,Apprela16,Int64,feature,"1 = yes, 0 = no",0
+social_min_day,Tempo17,float64,feature,minutes per day on social media,1
+compares_others,Outraspessoas18,Int64,feature,"1 = yes, 0 = no",0
+dissatisfied_self,Insatisafação19,Int64,feature,"1 = yes, 0 = no",0
+appearance_concern,Aparencia20,Int64,feature,"1 = yes, 0 = no",0
+anxious_offline,Ansioso21,Int64,feature,"1 = yes, 0 = no",0
+max_offline_min,Tempomax22,float64,feature,usual max minutes without social media,1
+stream_days_week,Dias23,int64,feature,days per week using streaming,0
+stream_h_day,Horas24,float64,feature,hours of streaming on days of use,16
+episodes_in_row,Episodio25,int64,feature,episodes watched in a row,0
+g_comedy,Comedia26,Int64,feature,"1 = yes, 0 = no",1
+g_drama,Drama27,Int64,feature,"1 = yes, 0 = no",0
+g_scifi,Ficcção28,Int64,feature,"1 = yes, 0 = no",0
+g_action,Acao29,Int64,feature,"1 = yes, 0 = no",1
+g_mystery,Misterio30,Int64,feature,"1 = yes, 0 = no",2
+g_reality,Reality31,Int64,feature,"1 = yes, 0 = no",0
+g_romance,Romance32,Int64,feature,"1 = yes, 0 = no",1
+g_documentary,Documentario33,Int64,feature,"1 = yes, 0 = no",0
+g_horror,Terror34,Int64,feature,"1 = yes, 0 = no",0
+parasocial_bond,Sensação35,Int64,feature,"1 = yes, 0 = no",0
+sad_series_end,Triste36,Int64,feature,"1 = yes, 0 = no",0
+srq_01,SRQ1,Int64,excluded,"1 = yes, 0 = no",0
+srq_02,SRQ2,Int64,excluded,"1 = yes, 0 = no",0
+srq_03,SRQ3,Int64,excluded,"1 = yes, 0 = no",0
+srq_04,SRQ4,Int64,excluded,"1 = yes, 0 = no",0
+srq_05,SRQ5,Int64,excluded,"1 = yes, 0 = no",0
+srq_06,SRQ6,Int64,excluded,"1 = yes, 0 = no",0
+srq_07,SRQ7,Int64,excluded,"1 = yes, 0 = no",0
+srq_08,SRQ8,Int64,excluded,"1 = yes, 0 = no",0
+srq_09,SRQ9,Int64,excluded,"1 = yes, 0 = no",0
+srq_10,SRQ10,Int64,excluded,"1 = yes, 0 = no",0
+srq_11,SRQ11,Int64,excluded,"1 = yes, 0 = no",0
+srq_12,SRQ12,Int64,excluded,"1 = yes, 0 = no",0
+srq_13,SRQ13,Int64,excluded,"1 = yes, 0 = no",0
+srq_14,SRQ14,Int64,excluded,"1 = yes, 0 = no",0
+srq_15,SRQ15,Int64,excluded,"1 = yes, 0 = no",0
+srq_16,SRQ16,Int64,excluded,"1 = yes, 0 = no",0
+srq_17,SRQ17,Int64,excluded,"1 = yes, 0 = no",0
+srq_18,SRQ18,Int64,excluded,"1 = yes, 0 = no",0
+srq_19,SRQ19,Int64,excluded,"1 = yes, 0 = no",0
+srq_20,SRQ20,Int64,excluded,"1 = yes, 0 = no",0
+ucla_01,UCLA1,Int64,excluded,0-3 item,0
+ucla_02,UCLA2,Int64,excluded,0-3 item,0
+ucla_03,UCLA3,Int64,excluded,0-3 item,0
+ucla_04,UCLA4,Int64,excluded,0-3 item,0
+ucla_05,UCLA5,Int64,excluded,0-3 item,0
+ucla_06,UCLA6,Int64,excluded,0-3 item,0
+ucla_07,UCLA7,Int64,excluded,0-3 item,0
+ucla_08,UCLA8,Int64,excluded,0-3 item,0
+ucla_09,UCLA9,Int64,excluded,0-3 item,0
+ucla_10,UCLA10,Int64,excluded,0-3 item,0
+ucla_11,UCLA11,Int64,excluded,0-3 item,0
+ucla_12,UCLA12,Int64,excluded,0-3 item,0
+ucla_13,UCLA13,Int64,excluded,0-3 item,0
+ucla_14,UCLA14,Int64,excluded,0-3 item,0
+ucla_15,UCLA15,Int64,excluded,0-3 item,0
+ucla_16,UCLA16,Int64,excluded,0-3 item,0
+ucla_17,UCLA17,Int64,excluded,0-3 item,0
+ucla_18,UCLA18,Int64,excluded,0-3 item,0
+ucla_19,UCLA19,Int64,excluded,0-3 item,0
+ucla_20,UCLA20,Int64,excluded,0-3 item,0
+age,derived,float64,feature,age in years at collection,12
+collection_period,derived,str,group,Mar-Apr 2020 vs later (temporal split),0
+region_group,derived,str,group,SP vs other states (group split),1
+srq_score,derived,Int64,excluded,SRQ-20 total (0-20),0
+target_cmd,derived,int64,target,1 = SRQ-20 >= 7 (common mental disorder),0
+suicidal_ideation,derived,Int64,excluded,SRQ item 20 (1 = yes),0
+ucla_score,derived,Int64,feature,UCLA-BR loneliness total (0-60),0

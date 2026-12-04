@@ -1,0 +1,27 @@
+{
+  "source_doi": "10.48331/SCIELODATA.F7C0LM",
+  "license": "CC BY 4.0",
+  "input": "banco_de_dados_20250720.csv",
+  "input_sha256": "2e2f33230177b9070b609f545160914db01ac7b99426737697b96a02da00ca05",
+  "params": {
+    "SRQ_CUTOFF": 7,
+    "MAX_STREAM_H_DAY": 24,
+    "MAX_SOCIAL_MIN_DAY": 1440,
+    "MAX_OFFLINE_MIN": 10080,
+    "MAX_WORK_H_WEEK": 112,
+    "DROP_MINORS": true,
+    "DROP_AFTER_2020": false,
+    "SEX3_TO_NAN": true
+  },
+  "outputs": {
+    "data_clean.csv": "e747587728f80d065ad331a5432d2db2638c7226263f8cd66bd282803e76f59b",
+    "data_dictionary.csv": "f661329b852e7fa70fa77a299a156fecae8cd92736af2b00b6912f6fc7842dc5",
+    "cleaning_log.csv": "61513a312b3fb2c4ca0a264987ebb79a04482551b4c95dce75cb6b18cb502642"
+  },
+  "n_rows": 318,
+  "n_features": 35,
+  "versions": {
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

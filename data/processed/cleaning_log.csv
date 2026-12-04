@@ -1,0 +1,37 @@
+NumID,column,old,new,reason
+9,birth_date,27/07/2020,,birth year >= 2019 (typo; age impossible)
+28,birth_date,08/06/2020,,birth year >= 2019 (typo; age impossible)
+64,birth_date,21/02/2020,,birth year >= 2019 (typo; age impossible)
+82,birth_date,16/05/2020,,birth year >= 2019 (typo; age impossible)
+124,birth_date,04/02/2020,,birth year >= 2019 (typo; age impossible)
+125,birth_date,28/04/2020,,birth year >= 2019 (typo; age impossible)
+131,birth_date,01/10/2020,,birth year >= 2019 (typo; age impossible)
+164,birth_date,11/03/2020,,birth year >= 2019 (typo; age impossible)
+190,birth_date,13/09/2020,,birth year >= 2019 (typo; age impossible)
+191,birth_date,28/01/2020,,birth year >= 2019 (typo; age impossible)
+207,birth_date,03/11/2020,,birth year >= 2019 (typo; age impossible)
+214,birth_date,17/09/2020,,birth year >= 2019 (typo; age impossible)
+92,row,kept,dropped,age 17.4 < 18
+70,sex,not_informed,,category with 4 cases
+78,sex,not_informed,,category with 4 cases
+107,sex,not_informed,,category with 4 cases
+259,sex,not_informed,,category with 4 cases
+21,stream_h_day,150,,hours per day > 24
+59,stream_h_day,240.0,,hours per day > 24
+78,stream_h_day,120.0,,hours per day > 24
+87,stream_h_day,240.0,,hours per day > 24
+88,stream_h_day,180.0,,hours per day > 24
+100,stream_h_day,60.0,,hours per day > 24
+106,stream_h_day,120.0,,hours per day > 24
+136,stream_h_day,120.0,,hours per day > 24
+139,stream_h_day,120.0,,hours per day > 24
+159,stream_h_day,90.0,,hours per day > 24
+177,stream_h_day,120.0,,hours per day > 24
+228,stream_h_day,180.0,,hours per day > 24
+264,stream_h_day,100.0,,hours per day > 24
+268,stream_h_day,120.0,,hours per day > 24
+290,stream_h_day,180.0,,hours per day > 24
+315,stream_h_day,120.0,,hours per day > 24
+207,social_min_day,3000,,minutes per day > 1440
+55,max_offline_min,1000000,,more than 1 week offline as 'usual'
+207,study_work_h_week,120,,"more than 16 h/day, 7 days"

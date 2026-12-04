@@ -49,7 +49,7 @@ docs/              supporting material (dataset comparison)
 
 ## Reproducibility
 
-Seed 42. Input and output hashes in `data/processed/run_config.json` and `results/model_run_config.json`. Python packages in `requirements.txt`.
+Input and output hashes in `data/processed/run_config.json`. Python packages in `requirements.txt`.
 
 ## Limitations
 

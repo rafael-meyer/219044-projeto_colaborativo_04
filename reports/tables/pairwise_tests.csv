@@ -1,6 +1,0 @@
-comparison,mean_diff_auc,wilcoxon_p,holm_p
-LogReg vs CatBoost,0.016,0.0321,0.0642
-LogReg vs LightGBM,0.0198,0.0031,0.0124
-LogReg vs MLP,0.0624,0.0,0.0
-LogReg vs RandomForest,0.0092,0.2259,0.2259
-LogReg vs XGBoost,0.0176,0.016,0.0479

@@ -1,4 +1,20 @@
 NumID,column,old,new,reason
+296,row,kept,dropped,repeat submission of NumID 262
+258,row,kept,dropped,repeat submission of NumID 257
+241,row,kept,dropped,repeat submission of NumID 234
+245,row,kept,dropped,repeat submission of NumID 234
+226,row,kept,dropped,repeat submission of NumID 225
+295,row,kept,dropped,repeat submission of NumID 284
+297,row,kept,dropped,repeat submission of NumID 283
+203,row,kept,dropped,repeat submission of NumID 94
+242,row,kept,dropped,repeat submission of NumID 236
+286,row,kept,dropped,repeat submission of NumID 280
+317,row,kept,dropped,repeat submission of NumID 311
+180,row,kept,dropped,repeat submission of NumID 163
+254,row,kept,dropped,repeat submission of NumID 253
+14,row,kept,dropped,repeat submission of NumID 13
+16,row,kept,dropped,repeat submission of NumID 13
+223,row,kept,dropped,repeat submission of NumID 216
 9,birth_date,27/07/2020,,birth year >= 2019 (typo; age impossible)
 28,birth_date,08/06/2020,,birth year >= 2019 (typo; age impossible)
 64,birth_date,21/02/2020,,birth year >= 2019 (typo; age impossible)

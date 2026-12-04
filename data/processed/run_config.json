@@ -11,14 +11,15 @@
     "MAX_WORK_H_WEEK": 112,
     "DROP_MINORS": true,
     "DROP_AFTER_2020": false,
-    "SEX3_TO_NAN": true
+    "SEX3_TO_NAN": true,
+    "DROP_REPEAT_SUBMISSIONS": true
   },
   "outputs": {
-    "data_clean.csv": "e747587728f80d065ad331a5432d2db2638c7226263f8cd66bd282803e76f59b",
+    "data_clean.csv": "220e13de6cde79b4c53d77e70f1a129e7f6377e806518c1043715a3d96b6680a",
     "data_dictionary.csv": "f661329b852e7fa70fa77a299a156fecae8cd92736af2b00b6912f6fc7842dc5",
-    "cleaning_log.csv": "61513a312b3fb2c4ca0a264987ebb79a04482551b4c95dce75cb6b18cb502642"
+    "cleaning_log.csv": "75f3c0704a79dad8d461eb001e813ee6144b905a26293a90c395d973eaf6053f"
   },
-  "n_rows": 318,
+  "n_rows": 302,
   "n_features": 35,
   "versions": {
     "pandas": "3.0.5",

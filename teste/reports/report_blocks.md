@@ -1,0 +1,167 @@
+# TEST — incremental value of variable blocks
+
+Data: `data/processed/data_clean.csv` · 302 people · seeds [11, 23, 37, 41, 53] · random-search candidates per split: 10
+
+## Protocol
+TEST — incremental value of variable blocks for predicting SRQ-20 and UCLA-BR.
+
+Nested predictor sets (teste/blocos.csv):
+  B1 = sociodemographic; B12 = B1 + objective habits; B123 = B12 + perceptions.
+Targets:
+  srq  -> classification, target_cmd (SRQ-20 >= 7); metrics ROC-AUC, balanced accuracy, F1, Brier;
+  ucla -> regression, ucla_score (0-60); metrics R2, RMSE, MAE (no MAPE: the score has zeros).
+Neither scale is ever a predictor.
+Validation (same splits for every block, model and target):
+  random: stratified 5-fold x 5 seeds (25 splits; stratified on target_cmd);
+  state:  SP -> other states and the reverse; period: Mar-Apr 2020 -> May 2020+ and the reverse.
+Baselines are tuned inside each training set only (randomized search, inner 3-fold).
+Missing predictors are imputed with the training-fold median. Output: one JSON with splits,
+predictions, true values and per-split metrics.
+
+Blocks: B1 = 9 sociodemographic variables; B12 adds 20 objective habits; B123 adds 5 perceptions.
+
+## SRQ-20 ≥ 7 (classification) — main metric: ROC-AUC
+
+Mean ROC-AUC by block (rows: scenario and model):
+
+|                            |    B1 |   B12 |   B123 |
+|:---------------------------|------:|------:|-------:|
+| ('period', 'CatBoost')     | 0.693 | 0.658 |  0.732 |
+| ('period', 'LightGBM')     | 0.696 | 0.649 |  0.72  |
+| ('period', 'Linear')       | 0.703 | 0.706 |  0.765 |
+| ('period', 'MLP')          | 0.661 | 0.612 |  0.659 |
+| ('period', 'RandomForest') | 0.677 | 0.704 |  0.747 |
+| ('period', 'XGBoost')      | 0.698 | 0.67  |  0.722 |
+| ('random', 'CatBoost')     | 0.672 | 0.671 |  0.753 |
+| ('random', 'LightGBM')     | 0.657 | 0.655 |  0.749 |
+| ('random', 'Linear')       | 0.703 | 0.706 |  0.785 |
+| ('random', 'MLP')          | 0.662 | 0.656 |  0.738 |
+| ('random', 'RandomForest') | 0.675 | 0.69  |  0.762 |
+| ('random', 'XGBoost')      | 0.665 | 0.653 |  0.754 |
+| ('state', 'CatBoost')      | 0.618 | 0.684 |  0.72  |
+| ('state', 'LightGBM')      | 0.668 | 0.645 |  0.718 |
+| ('state', 'Linear')        | 0.696 | 0.672 |  0.766 |
+| ('state', 'MLP')           | 0.648 | 0.644 |  0.722 |
+| ('state', 'RandomForest')  | 0.677 | 0.674 |  0.736 |
+| ('state', 'XGBoost')       | 0.668 | 0.65  |  0.716 |
+
+![ROC-AUC by block](figures/srq_by_block.png)
+
+Gain of each step (difference in ROC-AUC, paired on the same splits; 95% bootstrap interval only for the 25 random splits):
+
+| scenario   | model        | step               |   gain |   ci_low |   ci_high | splits_improved   |
+|:-----------|:-------------|:-------------------|-------:|---------:|----------:|:------------------|
+| period     | CatBoost     | + objective habits | -0.035 |  nan     |   nan     | 0/2               |
+| period     | CatBoost     | + perceptions      |  0.075 |  nan     |   nan     | 2/2               |
+| period     | LightGBM     | + objective habits | -0.047 |  nan     |   nan     | 0/2               |
+| period     | LightGBM     | + perceptions      |  0.07  |  nan     |   nan     | 2/2               |
+| period     | Linear       | + objective habits |  0.003 |  nan     |   nan     | 1/2               |
+| period     | Linear       | + perceptions      |  0.059 |  nan     |   nan     | 2/2               |
+| period     | MLP          | + objective habits | -0.049 |  nan     |   nan     | 1/2               |
+| period     | MLP          | + perceptions      |  0.047 |  nan     |   nan     | 2/2               |
+| period     | RandomForest | + objective habits |  0.027 |  nan     |   nan     | 1/2               |
+| period     | RandomForest | + perceptions      |  0.043 |  nan     |   nan     | 2/2               |
+| period     | XGBoost      | + objective habits | -0.028 |  nan     |   nan     | 1/2               |
+| period     | XGBoost      | + perceptions      |  0.052 |  nan     |   nan     | 2/2               |
+| random     | CatBoost     | + objective habits | -0     |   -0.019 |     0.018 | 16/25             |
+| random     | CatBoost     | + perceptions      |  0.081 |    0.06  |     0.102 | 23/25             |
+| random     | LightGBM     | + objective habits | -0.002 |   -0.02  |     0.017 | 13/25             |
+| random     | LightGBM     | + perceptions      |  0.094 |    0.073 |     0.116 | 24/25             |
+| random     | Linear       | + objective habits |  0.003 |   -0.015 |     0.02  | 15/25             |
+| random     | Linear       | + perceptions      |  0.079 |    0.062 |     0.095 | 23/25             |
+| random     | MLP          | + objective habits | -0.007 |   -0.041 |     0.027 | 11/25             |
+| random     | MLP          | + perceptions      |  0.082 |    0.051 |     0.112 | 22/25             |
+| random     | RandomForest | + objective habits |  0.015 |    0.001 |     0.027 | 18/25             |
+| random     | RandomForest | + perceptions      |  0.072 |    0.054 |     0.09  | 23/25             |
+| random     | XGBoost      | + objective habits | -0.012 |   -0.029 |     0.006 | 10/25             |
+| random     | XGBoost      | + perceptions      |  0.101 |    0.078 |     0.125 | 24/25             |
+| state      | CatBoost     | + objective habits |  0.066 |  nan     |   nan     | 2/2               |
+| state      | CatBoost     | + perceptions      |  0.036 |  nan     |   nan     | 2/2               |
+| state      | LightGBM     | + objective habits | -0.024 |  nan     |   nan     | 0/2               |
+| state      | LightGBM     | + perceptions      |  0.073 |  nan     |   nan     | 2/2               |
+| state      | Linear       | + objective habits | -0.024 |  nan     |   nan     | 0/2               |
+| state      | Linear       | + perceptions      |  0.094 |  nan     |   nan     | 2/2               |
+| state      | MLP          | + objective habits | -0.004 |  nan     |   nan     | 0/2               |
+| state      | MLP          | + perceptions      |  0.078 |  nan     |   nan     | 2/2               |
+| state      | RandomForest | + objective habits | -0.002 |  nan     |   nan     | 1/2               |
+| state      | RandomForest | + perceptions      |  0.062 |  nan     |   nan     | 2/2               |
+| state      | XGBoost      | + objective habits | -0.018 |  nan     |   nan     | 1/2               |
+| state      | XGBoost      | + perceptions      |  0.066 |  nan     |   nan     | 2/2               |
+
+## UCLA-BR loneliness score (regression) — main metric: R²
+
+Mean R² by block (rows: scenario and model):
+
+|                            |     B1 |    B12 |   B123 |
+|:---------------------------|-------:|-------:|-------:|
+| ('period', 'CatBoost')     |  0.011 | -0.015 |  0.048 |
+| ('period', 'LightGBM')     |  0.004 | -0.006 |  0.072 |
+| ('period', 'Linear')       | -0.018 | -0.023 |  0.063 |
+| ('period', 'MLP')          | -0.065 | -0.191 |  0.026 |
+| ('period', 'RandomForest') |  0.023 |  0.011 |  0.078 |
+| ('period', 'XGBoost')      | -0.001 | -0.014 |  0.088 |
+| ('random', 'CatBoost')     | -0.005 | -0.011 |  0.112 |
+| ('random', 'LightGBM')     | -0.012 | -0.027 |  0.102 |
+| ('random', 'Linear')       | -0.012 | -0.011 |  0.103 |
+| ('random', 'MLP')          | -0.072 | -0.148 |  0.022 |
+| ('random', 'RandomForest') |  0.002 |  0.006 |  0.133 |
+| ('random', 'XGBoost')      | -0.013 | -0.012 |  0.114 |
+| ('state', 'CatBoost')      |  0.023 | -0.002 |  0.051 |
+| ('state', 'LightGBM')      |  0.023 |  0.007 | -0.005 |
+| ('state', 'Linear')        | -0.015 | -0.017 | -0.003 |
+| ('state', 'MLP')           | -0.078 | -0.397 | -0.162 |
+| ('state', 'RandomForest')  |  0.026 |  0.001 |  0.065 |
+| ('state', 'XGBoost')       |  0.007 | -0.002 | -0.017 |
+
+![R² by block](figures/ucla_by_block.png)
+
+Gain of each step (difference in R², paired on the same splits; 95% bootstrap interval only for the 25 random splits):
+
+| scenario   | model        | step               |   gain |   ci_low |   ci_high | splits_improved   |
+|:-----------|:-------------|:-------------------|-------:|---------:|----------:|:------------------|
+| period     | CatBoost     | + objective habits | -0.026 |  nan     |   nan     | 0/2               |
+| period     | CatBoost     | + perceptions      |  0.063 |  nan     |   nan     | 2/2               |
+| period     | LightGBM     | + objective habits | -0.01  |  nan     |   nan     | 1/2               |
+| period     | LightGBM     | + perceptions      |  0.078 |  nan     |   nan     | 2/2               |
+| period     | Linear       | + objective habits | -0.005 |  nan     |   nan     | 1/2               |
+| period     | Linear       | + perceptions      |  0.086 |  nan     |   nan     | 2/2               |
+| period     | MLP          | + objective habits | -0.126 |  nan     |   nan     | 0/2               |
+| period     | MLP          | + perceptions      |  0.217 |  nan     |   nan     | 2/2               |
+| period     | RandomForest | + objective habits | -0.012 |  nan     |   nan     | 0/2               |
+| period     | RandomForest | + perceptions      |  0.067 |  nan     |   nan     | 2/2               |
+| period     | XGBoost      | + objective habits | -0.013 |  nan     |   nan     | 0/2               |
+| period     | XGBoost      | + perceptions      |  0.102 |  nan     |   nan     | 2/2               |
+| random     | CatBoost     | + objective habits | -0.006 |   -0.036 |     0.017 | 16/25             |
+| random     | CatBoost     | + perceptions      |  0.123 |    0.105 |     0.141 | 25/25             |
+| random     | LightGBM     | + objective habits | -0.015 |   -0.032 |     0.001 | 12/25             |
+| random     | LightGBM     | + perceptions      |  0.129 |    0.1   |     0.156 | 24/25             |
+| random     | Linear       | + objective habits |  0.001 |   -0.017 |     0.018 | 16/25             |
+| random     | Linear       | + perceptions      |  0.114 |    0.081 |     0.139 | 23/25             |
+| random     | MLP          | + objective habits | -0.076 |   -0.129 |    -0.02  | 6/25              |
+| random     | MLP          | + perceptions      |  0.171 |    0.125 |     0.216 | 23/25             |
+| random     | RandomForest | + objective habits |  0.003 |   -0.018 |     0.02  | 15/25             |
+| random     | RandomForest | + perceptions      |  0.127 |    0.11  |     0.145 | 25/25             |
+| random     | XGBoost      | + objective habits |  0.001 |   -0.021 |     0.02  | 15/25             |
+| random     | XGBoost      | + perceptions      |  0.126 |    0.107 |     0.146 | 25/25             |
+| state      | CatBoost     | + objective habits | -0.025 |  nan     |   nan     | 0/2               |
+| state      | CatBoost     | + perceptions      |  0.053 |  nan     |   nan     | 2/2               |
+| state      | LightGBM     | + objective habits | -0.016 |  nan     |   nan     | 0/2               |
+| state      | LightGBM     | + perceptions      | -0.011 |  nan     |   nan     | 1/2               |
+| state      | Linear       | + objective habits | -0.002 |  nan     |   nan     | 1/2               |
+| state      | Linear       | + perceptions      |  0.014 |  nan     |   nan     | 1/2               |
+| state      | MLP          | + objective habits | -0.319 |  nan     |   nan     | 0/2               |
+| state      | MLP          | + perceptions      |  0.235 |  nan     |   nan     | 2/2               |
+| state      | RandomForest | + objective habits | -0.024 |  nan     |   nan     | 0/2               |
+| state      | RandomForest | + perceptions      |  0.064 |  nan     |   nan     | 2/2               |
+| state      | XGBoost      | + objective habits | -0.01  |  nan     |   nan     | 1/2               |
+| state      | XGBoost      | + perceptions      | -0.015 |  nan     |   nan     | 1/2               |
+
+## How to read
+- **Gain** is how much the main metric changes when a block is added, on the same test sets. A gain whose interval contains 0 is not distinguishable from no gain.
+- **splits_improved** counts in how many test sets the larger model did better.
+- **state** and **period** have only 2 splits each, so they show direction, not certainty.
+
+## Caveats
+- The 25 random splits overlap (repeated CV), so the bootstrap intervals are optimistic.
+- Perceptions (dissatisfaction, anxiety when offline, sadness at the end of a series) are close to symptoms; a large gain from that block may partly reflect overlap with the outcome rather than predictive value of habits.
+- Cross-sectional data: associations, not causes.

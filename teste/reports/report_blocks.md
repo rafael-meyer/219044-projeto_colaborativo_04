@@ -31,18 +31,21 @@ Mean ROC-AUC by block (rows: scenario and model):
 | ('period', 'Linear')       | 0.703 | 0.706 |  0.765 |
 | ('period', 'MLP')          | 0.661 | 0.612 |  0.659 |
 | ('period', 'RandomForest') | 0.677 | 0.704 |  0.747 |
+| ('period', 'TabPFN')       | 0.72  | 0.709 |  0.742 |
 | ('period', 'XGBoost')      | 0.698 | 0.67  |  0.722 |
 | ('random', 'CatBoost')     | 0.672 | 0.671 |  0.753 |
 | ('random', 'LightGBM')     | 0.657 | 0.655 |  0.749 |
 | ('random', 'Linear')       | 0.703 | 0.706 |  0.785 |
 | ('random', 'MLP')          | 0.662 | 0.656 |  0.738 |
 | ('random', 'RandomForest') | 0.675 | 0.69  |  0.762 |
+| ('random', 'TabPFN')       | 0.696 | 0.706 |  0.778 |
 | ('random', 'XGBoost')      | 0.665 | 0.653 |  0.754 |
 | ('state', 'CatBoost')      | 0.618 | 0.684 |  0.72  |
 | ('state', 'LightGBM')      | 0.668 | 0.645 |  0.718 |
 | ('state', 'Linear')        | 0.696 | 0.672 |  0.766 |
 | ('state', 'MLP')           | 0.648 | 0.644 |  0.722 |
 | ('state', 'RandomForest')  | 0.677 | 0.674 |  0.736 |
+| ('state', 'TabPFN')        | 0.681 | 0.677 |  0.753 |
 | ('state', 'XGBoost')       | 0.668 | 0.65  |  0.716 |
 
 ![ROC-AUC by block](figures/srq_by_block.png)
@@ -61,6 +64,8 @@ Gain of each step (difference in ROC-AUC, paired on the same splits; 95% bootstr
 | period     | MLP          | + perceptions      |  0.047 |  nan     |   nan     | 2/2               |
 | period     | RandomForest | + objective habits |  0.027 |  nan     |   nan     | 1/2               |
 | period     | RandomForest | + perceptions      |  0.043 |  nan     |   nan     | 2/2               |
+| period     | TabPFN       | + objective habits | -0.011 |  nan     |   nan     | 0/2               |
+| period     | TabPFN       | + perceptions      |  0.033 |  nan     |   nan     | 2/2               |
 | period     | XGBoost      | + objective habits | -0.028 |  nan     |   nan     | 1/2               |
 | period     | XGBoost      | + perceptions      |  0.052 |  nan     |   nan     | 2/2               |
 | random     | CatBoost     | + objective habits | -0     |   -0.019 |     0.018 | 16/25             |
@@ -73,6 +78,8 @@ Gain of each step (difference in ROC-AUC, paired on the same splits; 95% bootstr
 | random     | MLP          | + perceptions      |  0.082 |    0.051 |     0.112 | 22/25             |
 | random     | RandomForest | + objective habits |  0.015 |    0.001 |     0.027 | 18/25             |
 | random     | RandomForest | + perceptions      |  0.072 |    0.054 |     0.09  | 23/25             |
+| random     | TabPFN       | + objective habits |  0.011 |   -0.003 |     0.022 | 17/25             |
+| random     | TabPFN       | + perceptions      |  0.072 |    0.051 |     0.091 | 23/25             |
 | random     | XGBoost      | + objective habits | -0.012 |   -0.029 |     0.006 | 10/25             |
 | random     | XGBoost      | + perceptions      |  0.101 |    0.078 |     0.125 | 24/25             |
 | state      | CatBoost     | + objective habits |  0.066 |  nan     |   nan     | 2/2               |
@@ -85,6 +92,8 @@ Gain of each step (difference in ROC-AUC, paired on the same splits; 95% bootstr
 | state      | MLP          | + perceptions      |  0.078 |  nan     |   nan     | 2/2               |
 | state      | RandomForest | + objective habits | -0.002 |  nan     |   nan     | 1/2               |
 | state      | RandomForest | + perceptions      |  0.062 |  nan     |   nan     | 2/2               |
+| state      | TabPFN       | + objective habits | -0.004 |  nan     |   nan     | 1/2               |
+| state      | TabPFN       | + perceptions      |  0.076 |  nan     |   nan     | 2/2               |
 | state      | XGBoost      | + objective habits | -0.018 |  nan     |   nan     | 1/2               |
 | state      | XGBoost      | + perceptions      |  0.066 |  nan     |   nan     | 2/2               |
 

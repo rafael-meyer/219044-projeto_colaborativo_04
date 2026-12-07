@@ -14,6 +14,9 @@ period,MLP,B123,0.026,13.861,11.381
 period,RandomForest,B1,0.023,13.907,11.565
 period,RandomForest,B12,0.011,13.99,11.684
 period,RandomForest,B123,0.078,13.506,11.33
+period,TabPFN,B1,0.003,14.052,11.831
+period,TabPFN,B12,-0.014,14.17,11.962
+period,TabPFN,B123,0.097,13.354,11.278
 period,XGBoost,B1,-0.001,14.071,11.698
 period,XGBoost,B12,-0.014,14.165,11.851
 period,XGBoost,B123,0.088,13.429,11.254
@@ -32,6 +35,9 @@ random,MLP,B123,0.022,13.733,11.166
 random,RandomForest,B1,0.002,13.921,11.547
 random,RandomForest,B12,0.006,13.879,11.523
 random,RandomForest,B123,0.133,12.964,10.857
+random,TabPFN,B1,-0.016,14.05,11.754
+random,TabPFN,B12,-0.028,14.129,11.837
+random,TabPFN,B123,0.12,13.043,10.983
 random,XGBoost,B1,-0.013,14.028,11.615
 random,XGBoost,B12,-0.012,14.009,11.606
 random,XGBoost,B123,0.114,13.106,10.981
@@ -50,6 +56,9 @@ state,MLP,B123,-0.162,15.096,12.196
 state,RandomForest,B1,0.026,13.824,11.418
 state,RandomForest,B12,0.001,14.003,11.685
 state,RandomForest,B123,0.065,13.542,11.325
+state,TabPFN,B1,0.001,14.009,11.748
+state,TabPFN,B12,-0.022,14.161,11.958
+state,TabPFN,B123,0.017,13.887,11.673
 state,XGBoost,B1,0.007,13.95,11.482
 state,XGBoost,B12,-0.002,14.033,11.697
 state,XGBoost,B123,-0.017,14.092,11.703

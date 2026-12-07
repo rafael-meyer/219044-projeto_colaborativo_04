@@ -51,6 +51,8 @@ ucla,period,MLP,+ objective habits,-0.126,,,0/2
 ucla,period,MLP,+ perceptions,0.217,,,2/2
 ucla,period,RandomForest,+ objective habits,-0.012,,,0/2
 ucla,period,RandomForest,+ perceptions,0.067,,,2/2
+ucla,period,TabPFN,+ objective habits,-0.017,,,0/2
+ucla,period,TabPFN,+ perceptions,0.111,,,2/2
 ucla,period,XGBoost,+ objective habits,-0.013,,,0/2
 ucla,period,XGBoost,+ perceptions,0.102,,,2/2
 ucla,random,CatBoost,+ objective habits,-0.006,-0.036,0.017,16/25
@@ -63,6 +65,8 @@ ucla,random,MLP,+ objective habits,-0.076,-0.129,-0.02,6/25
 ucla,random,MLP,+ perceptions,0.171,0.125,0.216,23/25
 ucla,random,RandomForest,+ objective habits,0.003,-0.018,0.02,15/25
 ucla,random,RandomForest,+ perceptions,0.127,0.11,0.145,25/25
+ucla,random,TabPFN,+ objective habits,-0.012,-0.024,-0.003,7/25
+ucla,random,TabPFN,+ perceptions,0.148,0.121,0.175,24/25
 ucla,random,XGBoost,+ objective habits,0.001,-0.021,0.02,15/25
 ucla,random,XGBoost,+ perceptions,0.126,0.107,0.146,25/25
 ucla,state,CatBoost,+ objective habits,-0.025,,,0/2
@@ -75,5 +79,7 @@ ucla,state,MLP,+ objective habits,-0.319,,,0/2
 ucla,state,MLP,+ perceptions,0.235,,,2/2
 ucla,state,RandomForest,+ objective habits,-0.024,,,0/2
 ucla,state,RandomForest,+ perceptions,0.064,,,2/2
+ucla,state,TabPFN,+ objective habits,-0.022,,,0/2
+ucla,state,TabPFN,+ perceptions,0.039,,,2/2
 ucla,state,XGBoost,+ objective habits,-0.01,,,1/2
 ucla,state,XGBoost,+ perceptions,-0.015,,,1/2

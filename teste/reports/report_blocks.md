@@ -108,18 +108,21 @@ Mean R² by block (rows: scenario and model):
 | ('period', 'Linear')       | -0.018 | -0.023 |  0.063 |
 | ('period', 'MLP')          | -0.065 | -0.191 |  0.026 |
 | ('period', 'RandomForest') |  0.023 |  0.011 |  0.078 |
+| ('period', 'TabPFN')       |  0.003 | -0.014 |  0.097 |
 | ('period', 'XGBoost')      | -0.001 | -0.014 |  0.088 |
 | ('random', 'CatBoost')     | -0.005 | -0.011 |  0.112 |
 | ('random', 'LightGBM')     | -0.012 | -0.027 |  0.102 |
 | ('random', 'Linear')       | -0.012 | -0.011 |  0.103 |
 | ('random', 'MLP')          | -0.072 | -0.148 |  0.022 |
 | ('random', 'RandomForest') |  0.002 |  0.006 |  0.133 |
+| ('random', 'TabPFN')       | -0.016 | -0.028 |  0.12  |
 | ('random', 'XGBoost')      | -0.013 | -0.012 |  0.114 |
 | ('state', 'CatBoost')      |  0.023 | -0.002 |  0.051 |
 | ('state', 'LightGBM')      |  0.023 |  0.007 | -0.005 |
 | ('state', 'Linear')        | -0.015 | -0.017 | -0.003 |
 | ('state', 'MLP')           | -0.078 | -0.397 | -0.162 |
 | ('state', 'RandomForest')  |  0.026 |  0.001 |  0.065 |
+| ('state', 'TabPFN')        |  0.001 | -0.022 |  0.017 |
 | ('state', 'XGBoost')       |  0.007 | -0.002 | -0.017 |
 
 ![R² by block](figures/ucla_by_block.png)
@@ -138,6 +141,8 @@ Gain of each step (difference in R², paired on the same splits; 95% bootstrap i
 | period     | MLP          | + perceptions      |  0.217 |  nan     |   nan     | 2/2               |
 | period     | RandomForest | + objective habits | -0.012 |  nan     |   nan     | 0/2               |
 | period     | RandomForest | + perceptions      |  0.067 |  nan     |   nan     | 2/2               |
+| period     | TabPFN       | + objective habits | -0.017 |  nan     |   nan     | 0/2               |
+| period     | TabPFN       | + perceptions      |  0.111 |  nan     |   nan     | 2/2               |
 | period     | XGBoost      | + objective habits | -0.013 |  nan     |   nan     | 0/2               |
 | period     | XGBoost      | + perceptions      |  0.102 |  nan     |   nan     | 2/2               |
 | random     | CatBoost     | + objective habits | -0.006 |   -0.036 |     0.017 | 16/25             |
@@ -150,6 +155,8 @@ Gain of each step (difference in R², paired on the same splits; 95% bootstrap i
 | random     | MLP          | + perceptions      |  0.171 |    0.125 |     0.216 | 23/25             |
 | random     | RandomForest | + objective habits |  0.003 |   -0.018 |     0.02  | 15/25             |
 | random     | RandomForest | + perceptions      |  0.127 |    0.11  |     0.145 | 25/25             |
+| random     | TabPFN       | + objective habits | -0.012 |   -0.024 |    -0.003 | 7/25              |
+| random     | TabPFN       | + perceptions      |  0.148 |    0.121 |     0.175 | 24/25             |
 | random     | XGBoost      | + objective habits |  0.001 |   -0.021 |     0.02  | 15/25             |
 | random     | XGBoost      | + perceptions      |  0.126 |    0.107 |     0.146 | 25/25             |
 | state      | CatBoost     | + objective habits | -0.025 |  nan     |   nan     | 0/2               |
@@ -162,6 +169,8 @@ Gain of each step (difference in R², paired on the same splits; 95% bootstrap i
 | state      | MLP          | + perceptions      |  0.235 |  nan     |   nan     | 2/2               |
 | state      | RandomForest | + objective habits | -0.024 |  nan     |   nan     | 0/2               |
 | state      | RandomForest | + perceptions      |  0.064 |  nan     |   nan     | 2/2               |
+| state      | TabPFN       | + objective habits | -0.022 |  nan     |   nan     | 0/2               |
+| state      | TabPFN       | + perceptions      |  0.039 |  nan     |   nan     | 2/2               |
 | state      | XGBoost      | + objective habits | -0.01  |  nan     |   nan     | 1/2               |
 | state      | XGBoost      | + perceptions      | -0.015 |  nan     |   nan     | 1/2               |
 

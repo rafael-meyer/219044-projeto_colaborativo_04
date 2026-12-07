@@ -10,7 +10,7 @@ Nada aqui altera os arquivos da raiz do repositório. A entrada é `data/process
 |---|---|
 | `blocos.csv` | Divisão das 34 variáveis em 3 blocos (aprovada pelo grupo) |
 | `run_blocks.py` | Roda os modelos para cada bloco e cada alvo; salva tudo em `results/blocks_results.json` |
-| `run_foundation.py` | Acrescenta o TabPFN v2 (classificação, SRQ) ao JSON, nas mesmas divisões. Precisa do arquivo de pesos `tabpfn-v2-classifier-finetuned-zk73skhh.ckpt` em `~/.cache/tabpfn/` |
+| `run_foundation.py` | Acrescenta o TabPFN v2 (SRQ e UCLA) ao JSON, nas mesmas divisões. Precisa dos pesos `tabpfn-v2-classifier-finetuned-zk73skhh.ckpt` e `tabpfn-v2-regressor.ckpt` em `~/.cache/tabpfn/` |
 | `report_blocks.py` | Lê o JSON e gera `reports/report_blocks.md`, tabelas CSV e figuras PNG/PDF |
 | `results/`, `reports/` | Saídas da última execução |
 

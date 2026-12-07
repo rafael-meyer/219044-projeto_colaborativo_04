@@ -1,0 +1,14 @@
+category,finding,n,numids,detail,action_in_cleaning
+duplicates,records identical in all 76 answers (only timestamp differs),30,"13, 14, 16, 94, 163, 180, 203, 216, 223, 225, 226, 234, 236, 241, 242, 245, 253, 254, 257, 258, 262, 280, 283, 284, 286, 295, 296, 297, 311, 317",30 records in 14 groups; 16 are repeats,"keep the earliest submission of each group, drop the others"
+inclusion,participant under 18 at collection,1,92,README and article say under-18 were excluded,dropped
+dates,birth year 2019-2020 (age 0-1 at collection),12,"9, 28, 64, 82, 124, 125, 131, 164, 190, 191, 207, 214",typing error; age cannot be computed,birth date set to missing
+dates,collection date after 2020-12-31,1,319,README states collection until end of 2020,kept and flagged
+dates,two timestamp formats in Datadecol1,178,,with and without seconds; all month/day/year,parsed both formats
+impossible values,Horas24 (streaming hours per day) > 24,16,"21, 59, 78, 87, 88, 100, 106, 136, 139, 159, 177, 228, 264, 268, 290, 315",max 240,set to missing
+impossible values,Tempo17 (minutes per day on social media) > 1440,1,207,max 3000,set to missing
+impossible values,Tempomax22 (usual max minutes offline) > 10080 (1 week),1,55,max 1000000,set to missing
+implausible values,Horasdia7 (study/work hours per week) > 112,1,207,max 120,set to missing
+missing,empty cells in the original file,7,,Estado4: 1; RelaConj8: 1; Comedia26: 1; Acao29: 1; Misterio30: 2; Romance32: 1,kept missing; imputed inside each training fold
+documentation,"column names with trailing space, typos or accents",5,,"'Atividade11 ' (space), Insatisafação19, Ficcção28, Crença10, Sensação35",renamed
+documentation,names differ between codebook and CSV,2,,Apprela16 vs Appreal16; RelaConj8 vs Relaconj8,noted
+documentation,README lists file names that differ from the package,1,,e.g. 'Banco_de_dados_2020' vs banco_de_dados_20250720.csv,noted

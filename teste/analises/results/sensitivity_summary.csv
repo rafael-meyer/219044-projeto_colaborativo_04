@@ -1,0 +1,55 @@
+variant,n,target,model,scenario,metric,B1,B12,B123,gain_habits,gain_habits_ci,gain_perceptions,gain_perceptions_ci
+complete_cases,269,srq,Linear,period,roc_auc,0.704,0.718,0.774,0.014,,0.056,
+complete_cases,269,srq,Linear,random,roc_auc,0.696,0.71,0.779,0.015,"[-0.002, 0.032]",0.069,"[0.057, 0.080]"
+complete_cases,269,srq,Linear,state,roc_auc,0.701,0.703,0.773,0.002,,0.07,
+complete_cases,269,srq,RandomForest,period,roc_auc,0.704,0.691,0.747,-0.013,,0.055,
+complete_cases,269,srq,RandomForest,random,roc_auc,0.672,0.675,0.747,0.003,"[-0.013, 0.020]",0.072,"[0.057, 0.087]"
+complete_cases,269,srq,RandomForest,state,roc_auc,0.672,0.696,0.728,0.024,,0.032,
+complete_cases,269,ucla,Linear,period,r2,0.004,-0.025,0.045,-0.029,,0.069,
+complete_cases,269,ucla,Linear,random,r2,-0.006,-0.004,0.088,0.002,"[-0.016, 0.019]",0.092,"[0.065, 0.118]"
+complete_cases,269,ucla,Linear,state,r2,-0.061,-0.058,-0.004,0.003,,0.054,
+complete_cases,269,ucla,RandomForest,period,r2,0.022,-0.0,0.084,-0.022,,0.084,
+complete_cases,269,ucla,RandomForest,random,r2,0.016,0.021,0.131,0.005,"[-0.015, 0.023]",0.11,"[0.082, 0.134]"
+complete_cases,269,ucla,RandomForest,state,r2,0.025,0.002,0.069,-0.023,,0.066,
+main,302,srq,Linear,period,roc_auc,0.704,0.714,0.773,0.01,,0.06,
+main,302,srq,Linear,random,roc_auc,0.701,0.708,0.784,0.007,"[-0.011, 0.025]",0.076,"[0.062, 0.090]"
+main,302,srq,Linear,state,roc_auc,0.691,0.687,0.768,-0.005,,0.082,
+main,302,srq,RandomForest,period,roc_auc,0.708,0.706,0.747,-0.001,,0.041,
+main,302,srq,RandomForest,random,roc_auc,0.673,0.683,0.764,0.01,"[-0.004, 0.022]",0.082,"[0.062, 0.100]"
+main,302,srq,RandomForest,state,roc_auc,0.671,0.693,0.744,0.021,,0.051,
+main,302,ucla,Linear,period,r2,-0.001,0.006,0.082,0.008,,0.075,
+main,302,ucla,Linear,random,r2,-0.012,-0.012,0.103,0.0,"[-0.022, 0.019]",0.115,"[0.090, 0.137]"
+main,302,ucla,Linear,state,r2,-0.0,-0.024,0.006,-0.024,,0.03,
+main,302,ucla,RandomForest,period,r2,0.02,-0.009,0.089,-0.028,,0.098,
+main,302,ucla,RandomForest,random,r2,-0.005,0.008,0.141,0.013,"[-0.008, 0.032]",0.133,"[0.117, 0.150]"
+main,302,ucla,RandomForest,state,r2,0.023,0.01,0.069,-0.013,,0.059,
+srq_cutoff_8,302,srq,Linear,period,roc_auc,0.697,0.688,0.78,-0.01,,0.092,
+srq_cutoff_8,302,srq,Linear,random,roc_auc,0.717,0.71,0.799,-0.006,"[-0.019, 0.006]",0.089,"[0.074, 0.103]"
+srq_cutoff_8,302,srq,Linear,state,roc_auc,0.658,0.644,0.74,-0.014,,0.096,
+srq_cutoff_8,302,srq,RandomForest,period,roc_auc,0.711,0.723,0.778,0.012,,0.055,
+srq_cutoff_8,302,srq,RandomForest,random,roc_auc,0.694,0.701,0.779,0.007,"[-0.005, 0.019]",0.078,"[0.063, 0.093]"
+srq_cutoff_8,302,srq,RandomForest,state,roc_auc,0.631,0.663,0.729,0.032,,0.066,
+valid_age_only,290,srq,Linear,period,roc_auc,0.705,0.71,0.769,0.006,,0.059,
+valid_age_only,290,srq,Linear,random,roc_auc,0.703,0.704,0.776,0.0,"[-0.021, 0.019]",0.072,"[0.055, 0.091]"
+valid_age_only,290,srq,Linear,state,roc_auc,0.691,0.672,0.74,-0.018,,0.068,
+valid_age_only,290,srq,RandomForest,period,roc_auc,0.715,0.694,0.734,-0.02,,0.04,
+valid_age_only,290,srq,RandomForest,random,roc_auc,0.676,0.674,0.753,-0.002,"[-0.019, 0.014]",0.079,"[0.059, 0.098]"
+valid_age_only,290,srq,RandomForest,state,roc_auc,0.676,0.683,0.735,0.007,,0.052,
+valid_age_only,290,ucla,Linear,period,r2,-0.003,-0.018,0.077,-0.015,,0.094,
+valid_age_only,290,ucla,Linear,random,r2,0.005,0.01,0.108,0.005,"[-0.009, 0.021]",0.097,"[0.078, 0.116]"
+valid_age_only,290,ucla,Linear,state,r2,-0.002,-0.022,0.017,-0.02,,0.04,
+valid_age_only,290,ucla,RandomForest,period,r2,0.02,-0.014,0.094,-0.033,,0.107,
+valid_age_only,290,ucla,RandomForest,random,r2,0.009,0.023,0.135,0.015,"[0.000, 0.028]",0.111,"[0.095, 0.128]"
+valid_age_only,290,ucla,RandomForest,state,r2,0.014,0.006,0.064,-0.008,,0.058,
+with_duplicates,318,srq,Linear,period,roc_auc,0.685,0.687,0.757,0.002,,0.071,
+with_duplicates,318,srq,Linear,random,roc_auc,0.679,0.696,0.773,0.017,"[0.000, 0.033]",0.077,"[0.062, 0.091]"
+with_duplicates,318,srq,Linear,state,roc_auc,0.695,0.664,0.753,-0.031,,0.088,
+with_duplicates,318,srq,RandomForest,period,roc_auc,0.674,0.676,0.734,0.002,,0.059,
+with_duplicates,318,srq,RandomForest,random,roc_auc,0.665,0.709,0.781,0.044,"[0.031, 0.056]",0.073,"[0.057, 0.088]"
+with_duplicates,318,srq,RandomForest,state,roc_auc,0.643,0.674,0.741,0.031,,0.067,
+with_duplicates,318,ucla,Linear,period,r2,-0.005,0.006,0.076,0.011,,0.07,
+with_duplicates,318,ucla,Linear,random,r2,-0.009,-0.002,0.119,0.007,"[-0.006, 0.023]",0.121,"[0.101, 0.140]"
+with_duplicates,318,ucla,Linear,state,r2,0.004,-0.064,-0.0,-0.067,,0.063,
+with_duplicates,318,ucla,RandomForest,period,r2,0.014,-0.001,0.08,-0.015,,0.08,
+with_duplicates,318,ucla,RandomForest,random,r2,0.02,0.05,0.172,0.03,"[0.015, 0.044]",0.122,"[0.103, 0.142]"
+with_duplicates,318,ucla,RandomForest,state,r2,0.031,-0.001,0.073,-0.032,,0.074,

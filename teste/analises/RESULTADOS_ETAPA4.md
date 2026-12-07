@@ -1,0 +1,92 @@
+# Etapa 4: explicação, reprodução do modelo das autoras, efeito da limpeza e sensibilidade
+
+Todos os números abaixo vêm dos arquivos em `teste/analises/results/`, gerados pelos scripts desta pasta. Desenho conforme `teste/PLANO_ANALISE.md`, seção 5.
+
+## 1. SHAP do modelo completo (B123)
+
+Modelo: Random Forest, o de árvore com melhor média em B123 nos dois alvos. Ajustado uma vez em toda a base, com TreeSHAP nas 302 pessoas. Os coeficientes padronizados da logística e da Ridge estão em `shap_importance.csv`.
+
+**Participação de cada bloco na importância total (soma de |SHAP| médio):**
+
+| Alvo | Sociodemográficas (9 var.) | Hábitos objetivos (20 var.) | Percepções (5 var.) |
+|---|---|---|---|
+| SRQ-20 ≥ 7 | 32% | 29% | **38%** |
+| UCLA | 20% | 27% | **53%** |
+
+**Variáveis mais importantes:**
+- **SRQ:** insatisfação com a vida (12%), ansiedade ao ficar desconectado (9%), idade (9%, quanto mais jovem, maior o risco), insatisfação com a aparência (9%), proximidade com personagens, atividade física e ter companheiro(a) (estas duas como proteção) e uso do Twitter.
+- **UCLA:** insatisfação com a vida (25%), insatisfação com a aparência (18%), idade, atividade física (proteção) e episódios seguidos.
+
+**Como ler:** as 5 percepções carregam mais importância que as 20 variáveis de hábitos juntas. Os hábitos somam alguma importância, porque cada variável contribui um pouco, mas acrescentar o bloco não melhora a previsão fora da amostra (ver `../reports/report_blocks.md`). Parte dessa importância é ruído que o modelo aprende no treino e que não se generaliza. SHAP descreve o modelo; não é efeito causal.
+
+Figuras: `figures/shap_srq_beeswarm.png` e `figures/shap_ucla_beeswarm.png`.
+
+## 2. Reprodução do modelo das autoras (TMC, Tabela 2)
+
+Regressão logística com as 8 variáveis do modelo final delas. "raw_318" é a base original sem o menor de idade, com os envios duplicados (provavelmente a base que elas analisaram). "clean_302" é a nossa base limpa.
+
+**Razões de chances, SRQ ≥ 7** (arquivo `authors_or.csv`):
+
+| Variável | Artigo | raw_318 | clean_302 | IC 95% exclui 1 (clean) |
+|---|---|---|---|---|
+| Companheiro(a) | 0,37 | 0,52 | 0,45 | sim |
+| Crença religiosa | 0,37 | 0,68 | 0,67 | **não** |
+| Atividade física | 0,45 | 0,71 | 0,69 | **não** |
+| Twitter | 2,16 | 1,95 | 2,31 | sim |
+| Insatisfação com a vida | 2,89 | 2,59 | 2,78 | sim |
+| Ansiedade ao ficar desconectado | 1,95 | 2,25 | 2,25 | sim |
+| Séries de ficção | 2,34 | 1,74 | 1,67 | **não** |
+| Escore de solidão (por ponto) | 1,09 | 1,09 | 1,09 | sim |
+
+- **Mesma direção:** todas as 8 associações apontam para o mesmo lado do artigo, nas duas bases e nos dois cortes.
+- **Corte ≥ 7:** 5 das 8 têm intervalo que exclui 1; crença religiosa, atividade física e séries de ficção perdem significância.
+- **Corte ≥ 8:** 6 das 8 têm intervalo que exclui 1. Atividade física e séries de ficção voltam; crença religiosa e ansiedade ao ficar desconectado não.
+
+Como o artigo não informa o corte, não dá para saber qual comparação é a exata.
+
+**Estabilidade por bootstrap** (1000 reamostragens da base limpa, corte ≥ 7): fração das reamostragens em que a associação é significativa no mesmo sentido do artigo. Escore de solidão 100%, insatisfação com a vida 90%, ansiedade ao ficar desconectado 76%, companheiro(a) 75%, Twitter 71%, séries de ficção 36%, atividade física 24%, crença religiosa 22%.
+
+**Desempenho fora da amostra** (AUC, mesmas divisões do experimento principal, arquivo `authors_oos.csv`):
+
+| Modelo | Aleatório | SP ↔ outros estados | Período |
+|---|---|---|---|
+| Modelo das autoras (8 variáveis, com solidão) | **0,849** | **0,835** | **0,814** |
+| Modelo das autoras sem a solidão | 0,769 | 0,763 | 0,764 |
+| Nosso B123 + solidão (35 variáveis) | 0,820 | 0,783 | 0,774 |
+| Nosso B123, sem solidão (Linear) | 0,785 | 0,766 | 0,765 |
+
+**Leitura justa:**
+- O modelo das autoras prevê bem fora da amostra e generaliza entre estados e períodos, o que conta a favor do estudo delas.
+- A maior parte do desempenho vem do escore de solidão: sem ele, o modelo cai para o nível do nosso.
+- Com a solidão incluída, o modelo enxuto delas (8 variáveis) supera o nosso com 35. Com 302 pessoas, menos variáveis generalizam melhor.
+
+## 3. Efeito da limpeza (arquivo `sensitivity_summary.csv`)
+
+Linear (ajustado) e Random Forest (parâmetros fixos), validação 5×5. "Ganho" é a diferença pareada da métrica principal ao acrescentar o bloco, com intervalo de 95% por bootstrap.
+
+| Base | n | Modelo | SRQ: ganho dos hábitos | SRQ: ganho das percepções | UCLA: R² B123 |
+|---|---|---|---|---|---|
+| Principal (limpa) | 302 | Random Forest | +0,010 [−0,004; 0,022] | +0,082 [0,062; 0,100] | 0,141 |
+| **Com os duplicados** | 318 | Random Forest | **+0,044 [0,031; 0,056]** | +0,073 [0,057; 0,088] | **0,172** |
+| Principal (limpa) | 302 | Linear | +0,007 [−0,011; 0,025] | +0,076 [0,062; 0,090] | 0,103 |
+| Com os duplicados | 318 | Linear | +0,017 [0,000; 0,033] | +0,077 [0,062; 0,091] | 0,119 |
+
+**Leitura:** com os envios duplicados, a mesma pessoa pode cair no treino e no teste ao mesmo tempo. O Random Forest, que memoriza bem, passa a mostrar um ganho dos hábitos que desaparece na base limpa, e o R² da solidão sobe artificialmente. A remoção dos duplicados muda uma conclusão (se hábitos importam) e evita um resultado otimista.
+
+## 4. Sensibilidade
+
+| Variante | n | SRQ: ganho percepções (Linear) | SRQ: ganho hábitos (Linear) | UCLA: ganho percepções (RF) |
+|---|---|---|---|---|
+| Principal | 302 | +0,076 | +0,007 (IC cruza 0) | +0,133 |
+| Sem linhas com ausente | 269 | +0,069 | +0,015 (IC cruza 0) | +0,110 |
+| Só idades válidas | 290 | +0,072 | 0,000 (IC cruza 0) | +0,111 |
+| SRQ ≥ 8 | 302 | +0,089 | −0,006 (IC cruza 0) | — |
+
+**Leitura:** a conclusão principal se mantém em todas as variantes da base limpa: os hábitos objetivos não acrescentam de forma detectável, e as percepções acrescentam de forma consistente. O mesmo vale nos cenários por estado e por período (tabela completa no CSV).
+
+## 5. Limites desta etapa
+
+- **SHAP:** ajustado na base inteira, para descrever o modelo; não é uma estimativa fora da amostra.
+- **Random Forest das análises de sensibilidade:** usa parâmetros fixos para caber no tempo. Os números dele diferem um pouco do experimento principal, que ajusta os parâmetros em cada divisão.
+- **Modelo das autoras:** reproduzimos como regressão logística comum. O GAMLSS binomial com ligação logit equivale a ela para um alvo binário, mas detalhes do ajuste original podem diferir.
+- **Base "raw_318":** é a nossa melhor aproximação da base analisada no artigo, não a base exata.

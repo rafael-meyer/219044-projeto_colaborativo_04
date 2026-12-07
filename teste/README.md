@@ -13,6 +13,10 @@ Nada aqui altera os arquivos da raiz do repositório. A entrada é `data/process
 | `run_foundation.py` | Acrescenta o TabPFN v2 (SRQ e UCLA) ao JSON, nas mesmas divisões. Precisa dos pesos `tabpfn-v2-classifier-finetuned-zk73skhh.ckpt` e `tabpfn-v2-regressor.ckpt` em `~/.cache/tabpfn/` |
 | `report_blocks.py` | Lê o JSON e gera `reports/report_blocks.md`, tabelas CSV e figuras PNG/PDF |
 | `results/`, `reports/` | Saídas da última execução |
+| `PLANO_ANALISE.md` | Plano de análise travado (etapa 1) |
+| `email_autoras.md` | Rascunho do e-mail à autora correspondente (não enviado) |
+| `qualidade/` | Etapa 2: `quality_report.py` gera `achados.csv`, `artigo_vs_dados.csv` e `qualidade.md` (inclui FAIR) |
+| `analises/` | Etapa 4: `shap_analysis.py`, `replicate_authors.py`, `make_variants.py`, `sensitivity.py`; resumo em `RESULTADOS_ETAPA4.md` |
 
 ## Desenho
 
@@ -26,6 +30,12 @@ Nada aqui altera os arquivos da raiz do repositório. A entrada é `data/process
 ## Como rodar (da raiz do repositório)
 
 ```bash
+python teste/qualidade/quality_report.py
 python teste/run_blocks.py                 # ~25 min; --foundation para incluir TabPFN/TabICL
+python teste/run_foundation.py           # TabPFN v2 (pesos em ~/.cache/tabpfn/)
 python teste/report_blocks.py
+python teste/analises/make_variants.py
+python teste/analises/shap_analysis.py
+python teste/analises/replicate_authors.py
+python teste/analises/sensitivity.py
 ```

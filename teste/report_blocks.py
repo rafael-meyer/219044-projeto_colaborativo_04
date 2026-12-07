@@ -2,6 +2,8 @@
 import argparse, json
 from pathlib import Path
 
+from scipy.stats import friedmanchisquare, wilcoxon
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -10,6 +12,7 @@ import pandas as pd
 
 MAIN = {"srq": ("roc_auc", "ROC-AUC", True), "ucla": ("r2", "R²", True)}
 ALL = {"srq": ["roc_auc", "balanced_accuracy", "f1", "brier"], "ucla": ["r2", "rmse", "mae"]}
+HIGHER = {"roc_auc": True, "balanced_accuracy": True, "f1": True, "brier": False, "r2": True, "rmse": False, "mae": False}
 STEPS = [("B1", "B12", "+ objective habits"), ("B12", "B123", "+ perceptions")]
 
 
@@ -68,12 +71,37 @@ def main():
                   f"![{label} by block]({'figures/' + task + '_by_block.png'})\n\n"
                   f"Gain of each step (difference in {label}, paired on the same splits; 95% bootstrap interval only for the "
                   f"25 random splits):\n\n{gains[['scenario', 'model', 'step', 'gain', 'ci_low', 'ci_high', 'splits_improved']].to_markdown(index=False)}\n")
+        # model comparison on the full model (B123)
+        full = d[d.block == "B123"]
+        comp = []
+        for scen, g in full.groupby("scenario"):
+            means = g.groupby("model")[ALL[task]].mean()
+            ranks = pd.DataFrame({m: means[m].rank(ascending=not HIGHER[m]) for m in ALL[task]})
+            comp.append(pd.DataFrame({"scenario": scen, "composite_rank": ranks.mean(axis=1).round(2)}).reset_index())
+        comp = pd.concat(comp).sort_values(["scenario", "composite_rank"])
+        comp.to_csv(out / f"tables/{task}_composite_index_B123.csv", index=False)
+        piv_r = full[full.scenario == "random"].pivot_table(index="split", columns="model", values=met)
+        fr = friedmanchisquare(*[piv_r[c] for c in piv_r.columns])
+        best = piv_r.mean().idxmax() if hb else piv_r.mean().idxmin()
+        pw = pd.DataFrame([{"comparison": f"{best} vs {m}", "mean_diff": piv_r[best].mean() - piv_r[m].mean(),
+                            "wilcoxon_p": wilcoxon(piv_r[best], piv_r[m]).pvalue} for m in piv_r.columns if m != best])
+        order = np.argsort(pw.wilcoxon_p.values)
+        adj = np.minimum(1, np.maximum.accumulate(pw.wilcoxon_p.values[order] * np.arange(len(pw), 0, -1)))
+        pw["holm_p"] = adj[np.argsort(order)]
+        pw = pw.round(4); pw.to_csv(out / f"tables/{task}_pairwise_tests_B123.csv", index=False)
+        md.append(f"\n### Model comparison on the full model (B123)\n\nFriedman test across models (25 random splits, {label}): "
+                  f"chi2 = {fr.statistic:.2f}, p = {fr.pvalue:.4f}. Best mean: **{best}**. Paired Wilcoxon, Holm-corrected:\n\n"
+                  f"{pw.to_markdown(index=False)}\n\nComposite index (mean rank over {', '.join(ALL[task])}; 1 = best):\n\n"
+                  f"{comp.pivot(index='model', columns='scenario', values='composite_rank').to_markdown()}\n")
     pd.concat(gains_all).to_csv(out / "tables/block_gains.csv", index=False)
     md.append("""
 ## How to read
 - **Gain** is how much the main metric changes when a block is added, on the same test sets. A gain whose interval contains 0 is not distinguishable from no gain.
 - **splits_improved** counts in how many test sets the larger model did better.
 - **state** and **period** have only 2 splits each, so they show direction, not certainty.
+
+## Foundation models
+TabPFN v2 (official Prior-Labs weights, tabpfn 2.1.3) is included without tuning. TabICL and CARTE are not: their weights could not be downloaded in the execution environment, and CARTE relies on text embeddings of column names, which here are short codes with no free text. This is stated as a limitation.
 
 ## Caveats
 - The 25 random splits overlap (repeated CV), so the bootstrap intervals are optimistic.

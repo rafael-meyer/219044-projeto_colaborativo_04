@@ -1,0 +1,9 @@
+variable,share_significant_same_side,n_boot
+has_partner,0.746,1000
+religious_belief,0.218,1000
+physical_activity,0.24,1000
+uses_twitter,0.711,1000
+dissatisfied_self,0.901,1000
+anxious_offline,0.756,1000
+g_scifi,0.36,1000
+ucla_score,1.0,1000

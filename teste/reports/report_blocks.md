@@ -97,6 +97,31 @@ Gain of each step (difference in ROC-AUC, paired on the same splits; 95% bootstr
 | state      | XGBoost      | + objective habits | -0.018 |  nan     |   nan     | 1/2               |
 | state      | XGBoost      | + perceptions      |  0.066 |  nan     |   nan     | 2/2               |
 
+### Model comparison on the full model (B123)
+
+Friedman test across models (25 random splits, ROC-AUC): chi2 = 54.87, p = 0.0000. Best mean: **Linear**. Paired Wilcoxon, Holm-corrected:
+
+| comparison             |   mean_diff |   wilcoxon_p |   holm_p |
+|:-----------------------|------------:|-------------:|---------:|
+| Linear vs CatBoost     |      0.0324 |       0      |   0      |
+| Linear vs LightGBM     |      0.0361 |       0      |   0.0001 |
+| Linear vs MLP          |      0.0474 |       0      |   0.0001 |
+| Linear vs RandomForest |      0.0232 |       0.0001 |   0.0001 |
+| Linear vs TabPFN       |      0.0074 |       0.3194 |   0.3194 |
+| Linear vs XGBoost      |      0.0309 |       0      |   0.0001 |
+
+Composite index (mean rank over roc_auc, balanced_accuracy, f1, brier; 1 = best):
+
+| model        |   period |   random |   state |
+|:-------------|---------:|---------:|--------:|
+| CatBoost     |     3.75 |     4.75 |    5.5  |
+| LightGBM     |     5.5  |     6    |    5.75 |
+| Linear       |     1.75 |     3.25 |    1    |
+| MLP          |     7    |     6.25 |    4.5  |
+| RandomForest |     2.25 |     2.75 |    2.5  |
+| TabPFN       |     2.25 |     1.5  |    3    |
+| XGBoost      |     5.5  |     3.5  |    5.75 |
+
 ## UCLA-BR loneliness score (regression) — main metric: R²
 
 Mean R² by block (rows: scenario and model):
@@ -174,10 +199,38 @@ Gain of each step (difference in R², paired on the same splits; 95% bootstrap i
 | state      | XGBoost      | + objective habits | -0.01  |  nan     |   nan     | 1/2               |
 | state      | XGBoost      | + perceptions      | -0.015 |  nan     |   nan     | 1/2               |
 
+### Model comparison on the full model (B123)
+
+Friedman test across models (25 random splits, R²): chi2 = 24.65, p = 0.0004. Best mean: **RandomForest**. Paired Wilcoxon, Holm-corrected:
+
+| comparison               |   mean_diff |   wilcoxon_p |   holm_p |
+|:-------------------------|------------:|-------------:|---------:|
+| RandomForest vs CatBoost |      0.0209 |       0.0219 |   0.0657 |
+| RandomForest vs LightGBM |      0.0307 |       0.0034 |   0.0171 |
+| RandomForest vs Linear   |      0.0299 |       0.0626 |   0.1253 |
+| RandomForest vs MLP      |      0.1105 |       0      |   0.0001 |
+| RandomForest vs TabPFN   |      0.0127 |       0.2752 |   0.2752 |
+| RandomForest vs XGBoost  |      0.0192 |       0.0038 |   0.0171 |
+
+Composite index (mean rank over r2, rmse, mae; 1 = best):
+
+| model        |   period |   random |   state |
+|:-------------|---------:|---------:|--------:|
+| CatBoost     |     6.33 |     3    |    2    |
+| LightGBM     |     3.67 |     6    |    5.33 |
+| Linear       |     5    |     5    |    3.67 |
+| MLP          |     6.67 |     7    |    7    |
+| RandomForest |     3.33 |     1    |    1    |
+| TabPFN       |     1.33 |     2.67 |    3.33 |
+| XGBoost      |     1.67 |     3.33 |    5.67 |
+
 ## How to read
 - **Gain** is how much the main metric changes when a block is added, on the same test sets. A gain whose interval contains 0 is not distinguishable from no gain.
 - **splits_improved** counts in how many test sets the larger model did better.
 - **state** and **period** have only 2 splits each, so they show direction, not certainty.
+
+## Foundation models
+TabPFN v2 (official Prior-Labs weights, tabpfn 2.1.3) is included without tuning. TabICL and CARTE are not: their weights could not be downloaded in the execution environment, and CARTE relies on text embeddings of column names, which here are short codes with no free text. This is stated as a limitation.
 
 ## Caveats
 - The 25 random splits overlap (repeated CV), so the bootstrap intervals are optimistic.

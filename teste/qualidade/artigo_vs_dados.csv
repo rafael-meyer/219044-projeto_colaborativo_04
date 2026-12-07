@@ -1,0 +1,19 @@
+item,article,recomputed_raw_319,note,status
+participants,319,319,,match
+female (%),70.8,70.8,denominator: answered female or male (315),match
+São Paulo state (%),58.5,58.5,denominator: state answered (318),match
+religious belief (%),70.2,70.2,,match
+students (%),72.7,72.7,,match
+without partner (%),55.3,55.2,,match
+practise physical activity (%),51.7,51.7,,match
+WhatsApp users (%),99.1,99.1,,match
+Instagram users (%),90.3,90.3,,match
+no suicidal ideation (%),88.7,88.7,,match
+UCLA mean (SD),20.99 (14.04),20.99 (14.04),,match
+age minimum,17.6,17.4,,under 18 despite the exclusion criterion
+age median,24.0,23.7,computed without the 12 birth-date typos,close; how age was computed is not reported
+age mean (SD),26.4 (7.61),26.1 (7.50),computed without the 12 birth-date typos,close; how age was computed is not reported
+"TMC cases, n (%)",158 (49.5),SRQ>=7: 173; SRQ>=8: 143,cut-off not reported in the article,not reproducible with the published information
+cut-off search,-,>=5: 218; >=6: 193; >=7: 173; >=8: 143; >=9: 132,no single cut-off gives 158,not reproducible
+"Table 2, social-media variable",OR 1.2945; CI of beta (0.0486 | 0.4677),exp(0.7731) = 2.17,printed as 'Uso do ƒ®'; text reports 2.16 for Twitter,internal inconsistency in the table
+"Methods, significance level",α = 0.005,-,results discussed at p < 0.05,likely typo

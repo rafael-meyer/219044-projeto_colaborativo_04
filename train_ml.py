@@ -1,58 +1,104 @@
-import pandas as pd
 import os
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score
-from sklearn.linear_model import SGDRegressor
-from sklearn.ensemble import RandomForestRegressor
-from sklearn import svm
 from pathlib import Path
+import numpy as np
+import pandas as pd
+from sklearn import svm
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import Ridge, RidgeCV
+from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.model_selection import RepeatedKFold, cross_validate, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-path_df = os.path.join(Path.cwd(),"data\\processed\\data_clean_no_nan.csv")
-
+path_df = os.path.join(Path.cwd(), "data", "processed", "data_clean_no_outliers.csv")
 df = pd.read_csv(path_df)
-df = df.drop(columns=df.loc[:,'srq_01':'ucla_20'].columns)
 
-X = df[df.loc[:,'sex':'age'].columns].drop(columns=['state'])
-X['sex'] = X['sex'].map({'female': 0, 'male': 1})
+# Colunas a remover
+drop_cols = (
+    [
+        "id",
+        "collection_dt",
+        "birth_date",
+        "state",
+        "srq_score",
+        "target_cmd",
+        "suicidal_ideation",
+        "ucla_score",
+        "collection_period",
+        "region_group"
+    ]
+    + [f"srq_{i:02d}" for i in range(1, 21)]
+    + [f"ucla_{i:02d}" for i in range(1, 21)]
+)
 
-print(X.columns[X.isna().any()].tolist())
+X = df.drop(columns=drop_cols)
+y = df["srq_score"]
 
-y = df['srq_score']
+num_columns = [
+    "age",
+    "study_work_h_week",
+    "social_min_day",
+    "max_offline_min",
+    "stream_days_week",
+    "stream_h_day",
+    "episodes_in_row",
+]
+cat_columns = ["sex"]
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+# Pré-processamento
+preprocessor = ColumnTransformer(
+    transformers=[
+        ("num", StandardScaler(), num_columns),
+        ("cat", OneHotEncoder(drop="first"), cat_columns),
+    ],
+    remainder="passthrough",
+)
 
-sgdr = SGDRegressor()
-rf = RandomForestRegressor()
-svm_reg = svm.SVR()
+models = {
+    "Ridge (alpha=1.0)": Ridge(alpha=1.0),
+    "RidgeCV (regularizado)": RidgeCV(alphas=np.logspace(-1, 3, 50)),
+    "Random Forest": RandomForestRegressor(
+        n_estimators=300, max_depth=5, min_samples_leaf=5, random_state=42
+    ),
+    "SVR": svm.SVR(C=2.0),
+}
 
-sgdr.fit(X_train, y_train)
-rf.fit(X_train, y_train)
-svm_reg.fit(X_train, y_train)
+# Split único
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
 
-y_pred_sgdr = sgdr.predict(X_test)
-y_pred_rf = rf.predict(X_test)
-y_pred_svm = svm_reg.predict(X_test)
+print("=== SPLIT ÚNICO (test_size=0.2, random_state=42) ===")
+for name, model in models.items():
+    pipe = Pipeline([("prep", preprocessor), ("model", model)])
+    pipe.fit(X_train, y_train)
+    y_pred = pipe.predict(X_test)
+    print(
+        f"{name:24s} -> MAE: {mean_absolute_error(y_test, y_pred):.2f} | "
+        f"RMSE: {root_mean_squared_error(y_test, y_pred):.2f} | "
+        f"R2: {r2_score(y_test, y_pred):.2f}"
+    )
 
-mae_sgdr = mean_absolute_error(y_test, y_pred_sgdr)
-rmse_sgdr = root_mean_squared_error(y_test, y_pred_sgdr)
-r2_sgdr = r2_score(y_test, y_pred_sgdr)
-
-mae_rf = mean_absolute_error(y_test, y_pred_rf)
-rmse_rf = root_mean_squared_error(y_test, y_pred_rf)
-r2_rf = r2_score(y_test, y_pred_rf)
-
-mae_svm = mean_absolute_error(y_test, y_pred_svm)
-rmse_svm = root_mean_squared_error(y_test, y_pred_svm)
-r2_svm = r2_score(y_test, y_pred_svm)
-
-print(f"MAE SGDR: {mae_sgdr:.2f}")
-print(f"RMSE SGDR: {rmse_sgdr:.2f}")
-print(f"R2 SGDR: {r2_sgdr:.2f}")
-print('-'*30)
-print(f"MAE RF: {mae_rf:.2f}")
-print(f"RMSE RF: {rmse_rf:.2f}")
-print(f"R2 RF: {r2_rf:.2f}")
-print('-'*30)
-print(f"MAE SVM: {mae_svm:.2f}")
-print(f"RMSE SVM: {rmse_svm:.2f}")
-print(f"R2 SVM: {r2_svm:.2f}")
+# Validação Cruzada Repetida
+cv = RepeatedKFold(n_splits=5, n_repeats=10, random_state=42)
+print("\n=== VALIDAÇÃO CRUZADA (5-Fold x 10 repetições) ===")
+for name, model in models.items():
+    pipe = Pipeline([("prep", preprocessor), ("model", model)])
+    scores = cross_validate(
+        pipe,
+        X,
+        y,
+        cv=cv,
+        scoring=(
+            "neg_mean_absolute_error",
+            "neg_root_mean_squared_error",
+            "r2",
+        ),
+    )
+    print(
+        f"{name:24s} -> MAE: {-scores['test_neg_mean_absolute_error'].mean():.2f} "
+        f"(±{-scores['test_neg_mean_absolute_error'].std():.2f}) | "
+        f"RMSE: {-scores['test_neg_root_mean_squared_error'].mean():.2f} | "
+        f"R2: {scores['test_r2'].mean():.2f}"
+    )

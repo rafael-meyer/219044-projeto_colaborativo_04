@@ -11,7 +11,7 @@ has_partner, religious_belief, physical_activity, uses_twitter, dissatisfied_sel
 3) Out-of-sample ROC-AUC (same splits as run_blocks.py) of: the authors' 8-variable model (unpenalised logistic);
    the same without the loneliness score; our Linear B123 model (34 predictors, no loneliness score, from the
    blocks results); and our B123 + loneliness score (logistic, C=1).
-Outputs in teste/analises/results/: authors_or.csv, authors_bootstrap.csv, authors_oos.csv.
+Outputs in results/tables/teste/: authors_or.csv, authors_bootstrap.csv, authors_oos.csv.
 """
 import argparse, json, sys, warnings
 from pathlib import Path
@@ -45,10 +45,10 @@ def fit_or(df, cutoff):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--clean", default="data/processed/data_clean.csv")
-    ap.add_argument("--with-dups", default="teste/analises/data/data_clean_with_duplicates.csv")
-    ap.add_argument("--blocks", default="teste/blocos.csv")
-    ap.add_argument("--blocks-results", default="teste/results/blocks_results.json")
-    ap.add_argument("--out", default="teste/analises/results")
+    ap.add_argument("--with-dups", default="data/processed/teste/data_clean_with_duplicates.csv")
+    ap.add_argument("--blocks", default="src/src/teste/blocos.csv")
+    ap.add_argument("--blocks-results", default="results/teste/blocks_results.json")
+    ap.add_argument("--out", default="results/tables/teste")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     data = {"raw_318": pd.read_csv(a.with_dups), "clean_302": pd.read_csv(a.clean)}

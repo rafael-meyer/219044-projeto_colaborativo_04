@@ -48,7 +48,7 @@ Mean ROC-AUC by block (rows: scenario and model):
 | ('state', 'TabPFN')        | 0.681 | 0.677 |  0.753 |
 | ('state', 'XGBoost')       | 0.668 | 0.65  |  0.716 |
 
-![ROC-AUC by block](figures/srq_by_block.png)
+![ROC-AUC by block](../figures/teste/srq_by_block.png)
 
 Gain of each step (difference in ROC-AUC, paired on the same splits; 95% bootstrap interval only for the 25 random splits):
 
@@ -150,7 +150,7 @@ Mean R² by block (rows: scenario and model):
 | ('state', 'TabPFN')        |  0.001 | -0.022 |  0.017 |
 | ('state', 'XGBoost')       |  0.007 | -0.002 | -0.017 |
 
-![R² by block](figures/ucla_by_block.png)
+![R² by block](../figures/teste/ucla_by_block.png)
 
 Gain of each step (difference in R², paired on the same splits; 95% bootstrap interval only for the 25 random splits):
 

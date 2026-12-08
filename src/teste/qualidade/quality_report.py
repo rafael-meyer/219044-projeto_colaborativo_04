@@ -1,9 +1,9 @@
 """TEST — data-quality findings and article-vs-data check for SciELO Data f7c0lm.
 
 Reads the ORIGINAL file (data/raw/banco_de_dados_20250720.csv) without changing it and writes:
-  teste/qualidade/achados.csv          one row per data-quality finding, with counts and NumIDs
-  teste/qualidade/artigo_vs_dados.csv  numbers published in the article vs. recomputed from the raw data
-  teste/qualidade/qualidade.md         readable summary (includes the FAIR checklist)
+  results/teste/qualidade/achados.csv          one row per data-quality finding, with counts and NumIDs
+  results/teste/qualidade/artigo_vs_dados.csv  numbers published in the article vs. recomputed from the raw data
+  results/teste/qualidade/qualidade.md         readable summary (includes the FAIR checklist)
 Article: Oliveira AS, Pedrollo LFS, Vedana KGG, Silva AC. Rev Gaucha Enferm. 2025;46:e20240115.
 """
 import argparse
@@ -14,7 +14,7 @@ import pandas as pd
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("--raw", default="data/raw/banco_de_dados_20250720.csv")
-ap.add_argument("--out", default="teste/qualidade")
+ap.add_argument("--out", default="results/teste/qualidade")
 a = ap.parse_args()
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 

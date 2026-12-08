@@ -1,6 +1,6 @@
 # Etapa 4: explicação, reprodução do modelo das autoras, efeito da limpeza e sensibilidade
 
-Todos os números abaixo vêm dos arquivos em `teste/analises/results/`, gerados pelos scripts desta pasta. Desenho conforme `teste/PLANO_ANALISE.md`, seção 5.
+Todos os números abaixo vêm dos arquivos em `results/tables/teste/`, gerados pelos scripts de `src/teste/analises/`. Desenho conforme `docs/teste/PLANO_ANALISE.md`, seção 5.
 
 ## 1. SHAP do modelo completo (B123)
 
@@ -17,7 +17,7 @@ Modelo: Random Forest, o de árvore com melhor média em B123 nos dois alvos. Aj
 - **SRQ:** insatisfação com a vida (12%), ansiedade ao ficar desconectado (9%), idade (9%, quanto mais jovem, maior o risco), insatisfação com a aparência (9%), proximidade com personagens, atividade física e ter companheiro(a) (estas duas como proteção) e uso do Twitter.
 - **UCLA:** insatisfação com a vida (25%), insatisfação com a aparência (18%), idade, atividade física (proteção) e episódios seguidos.
 
-**Como ler:** as 5 percepções carregam mais importância que as 20 variáveis de hábitos juntas. Os hábitos somam alguma importância, porque cada variável contribui um pouco, mas acrescentar o bloco não melhora a previsão fora da amostra (ver `../reports/report_blocks.md`). Parte dessa importância é ruído que o modelo aprende no treino e que não se generaliza. SHAP descreve o modelo; não é efeito causal.
+**Como ler:** as 5 percepções carregam mais importância que as 20 variáveis de hábitos juntas. Os hábitos somam alguma importância, porque cada variável contribui um pouco, mas acrescentar o bloco não melhora a previsão fora da amostra (ver `results/teste/report_blocks.md`). Parte dessa importância é ruído que o modelo aprende no treino e que não se generaliza. SHAP descreve o modelo; não é efeito causal.
 
 Figuras: `figures/shap_srq_beeswarm.png` e `figures/shap_ucla_beeswarm.png`.
 

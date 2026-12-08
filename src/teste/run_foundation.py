@@ -16,8 +16,8 @@ from run_blocks import load, metrics
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="data/processed/data_clean.csv")
-    ap.add_argument("--blocks", default="teste/blocos.csv")
-    ap.add_argument("--results", default="teste/results/blocks_results.json")
+    ap.add_argument("--blocks", default="src/src/teste/blocos.csv")
+    ap.add_argument("--results", default="results/teste/blocks_results.json")
     ap.add_argument("--targets", nargs="+", default=["srq", "ucla"], choices=["srq", "ucla"])
     a = ap.parse_args()
     from tabpfn import TabPFNClassifier, TabPFNRegressor, __version__ as v

@@ -9,7 +9,7 @@ Variants:
 Models: Linear (logistic/Ridge, C/alpha tuned in inner 3-fold) and Random Forest with fixed parameters
 (300 trees, min_samples_leaf=5, max_features=0.3) to keep the run short.
 Validation: stratified 5-fold x 5 seeds, plus SP<->other states and Mar-Apr<->May+ 2020 (as in run_blocks.py).
-Outputs: teste/analises/results/sensitivity_per_split.csv and sensitivity_summary.csv.
+Outputs: results/tables/teste/sensitivity_per_split.csv and sensitivity_summary.csv.
 """
 import argparse, sys, time
 from pathlib import Path
@@ -67,9 +67,9 @@ def variant_data(name, args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="data/processed/data_clean.csv")
-    ap.add_argument("--with-dups", default="teste/analises/data/data_clean_with_duplicates.csv")
-    ap.add_argument("--blocks", default="teste/blocos.csv")
-    ap.add_argument("--out", default="teste/analises/results")
+    ap.add_argument("--with-dups", default="data/processed/teste/data_clean_with_duplicates.csv")
+    ap.add_argument("--blocks", default="src/src/teste/blocos.csv")
+    ap.add_argument("--out", default="results/tables/teste")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     rows = []

@@ -10,6 +10,8 @@ predictors must be numeric, no infinite values), adapted to this project:
   used as predictors.
 """
 import argparse
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -57,7 +59,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default=str(DEFAULT_DATA))
     ap.add_argument("--target", default=DEFAULT_TARGET)
+    ap.add_argument("--build", action="store_true",
+                    help="first rebuild data/data.csv from data/processed/data_clean.csv (src/make_data_csv.py)")
     a = ap.parse_args()
+    if a.build:
+        subprocess.run([sys.executable, "src/make_data_csv.py", "--output", a.data], check=True)
     X, y, g = read_data(a.data, a.target)
     print(f"rows={len(X)} predictors={X.shape[1]} target='{a.target}' prevalence={y.mean():.3f}")
     print("missing per predictor:", X.isna().sum()[X.isna().sum() > 0].to_dict())

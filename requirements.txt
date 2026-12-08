@@ -6,7 +6,9 @@ xgboost
 lightgbm
 catboost
 shap
+statsmodels
 matplotlib
 tabpfn
 tabicl
 tabulate
+pytest

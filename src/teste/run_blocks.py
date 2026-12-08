@@ -1,6 +1,6 @@
 """TEST — incremental value of variable blocks for predicting SRQ-20 and UCLA-BR.
 
-Nested predictor sets (teste/blocos.csv):
+Nested predictor sets (src/teste/blocos.csv):
   B1 = sociodemographic; B12 = B1 + objective habits; B123 = B12 + perceptions.
 Targets:
   srq  -> classification, target_cmd (SRQ-20 >= 7); metrics ROC-AUC, balanced accuracy, F1, Brier;
@@ -117,8 +117,8 @@ def metrics(task, y, p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="data/processed/data_clean.csv")
-    ap.add_argument("--blocks", default="teste/blocos.csv")
-    ap.add_argument("--output", default="teste/results/blocks_results.json")
+    ap.add_argument("--blocks", default="src/src/teste/blocos.csv")
+    ap.add_argument("--output", default="results/teste/blocks_results.json")
     ap.add_argument("--targets", nargs="+", default=["srq", "ucla"], choices=["srq", "ucla"])
     ap.add_argument("--seeds", type=int, nargs=5, default=[11, 23, 37, 41, 53])
     ap.add_argument("--n-iter", type=int, default=10)

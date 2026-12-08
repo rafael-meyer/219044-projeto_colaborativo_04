@@ -4,16 +4,35 @@ Final project for *Introdução à Ciência de Dados* (219044, PGMC/UFJF).
 
 **Question:** can common mental disorder (SRQ-20 ≥ 7) be predicted from social media and streaming habits, loneliness and sociodemographic data, and do tabular foundation models (TabPFN v2, TabICL) beat tuned classical baselines, including outside the original sample (by state and by collection period)?
 
-## Run from the command line (course protocol)
+## Team
+
+- Igor Lima
+- Rafael Meyer
+- *(third member: to be added)*
+
+## Requirements and installation
+
+Python 3.10 or newer.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python make_data_csv.py                                # data/processed/data_clean.csv -> data/data.csv
-python read_data.py --data data/data.csv --target target_cmd
 ```
 
-**Difference from the course example:** the example is a regression (R², RMSE, MAPE). Here the target is binary (common mental disorder), so the metrics are ROC-AUC, balanced accuracy, F1 and Brier score; the validation keeps the same 5-fold × 5-seed design and adds state and period splits. `read_data.py` keeps the same checks but allows missing predictor values, which are imputed inside each training fold.
+TabPFN v2 needs its weight files in `~/.cache/tabpfn/` (downloaded on first use, or copied there by hand).
+
+## How to run (course protocol)
+
+```bash
+python read_data.py            # load and validate data/data.csv (--build rebuilds it from data/processed/)
+python run_models.py           # train and evaluate the models (--task chooses the step)
+python analyze_results.py      # tables, figures, statistical tests and report (--task chooses the step)
+python -m pytest tests         # simple checks
+```
+
+Every script explains its options with `--help`. `run_models.py` and `analyze_results.py` call the code kept in `src/`; the options after `--task` are passed on to that code.
+
+**Difference from the course example:** the example is a regression (R², RMSE, MAPE). Here the main target is binary (common mental disorder), so the metrics are ROC-AUC, balanced accuracy, F1 and Brier score; the validation keeps the same 5-fold × 5-seed design and adds state and period splits. `read_data.py` keeps the same checks but allows missing predictor values, which are imputed inside each training fold.
 
 ## Run in Google Colab (explained step by step)
 
@@ -32,13 +51,21 @@ The notebook downloads their inputs from this repository (`data/raw/` and `data/
 ## Repository layout
 
 ```
-data/data.csv      numeric predictors + target_cmd + group columns (input of the scripts)
-data/raw/          original SciELO Data package (CSV + codebook PDFs + README)
-data/processed/    data_clean.csv, data_dictionary.csv, cleaning_log.csv, run_config.json (SHA-256 of every file)
-notebooks/         01_limpeza.ipynb
-read_data.py, make_data_csv.py
-docs/              supporting material (dataset comparison)
+README.md, requirements.txt
+read_data.py          load and validate the data (optionally rebuild data/data.csv)
+run_models.py         train and evaluate the models
+analyze_results.py    summarise and compare results; tables and figures
+data/data.csv         numeric predictors + target_cmd + group columns
+data/raw/             original SciELO Data package, unchanged (CSV + codebook PDFs + README)
+data/processed/       data_clean.csv, data_dictionary.csv, cleaning_log.csv, run_config.json (SHA-256 hashes), imputed versions
+notebooks/            01_limpeza.ipynb (cleaning, explained step by step)
+src/                  reusable code: make_data_csv.py, group drafts (train_ml*.py)
+results/              outputs: figures/, tables/
+tests/                simple checks (pytest)
+docs/                 supporting material
 ```
+
+Everything in a `teste/` subfolder (`src/teste/`, `results/teste/`, `results/tables/teste/`, `results/figures/teste/`, `data/processed/teste/`, `docs/teste/`) is test work, not yet adopted as the group's official version: the incremental-blocks experiment, data-quality report, SHAP, replication of the authors' model and sensitivity analyses. See `docs/teste/README_teste.md`.
 
 ## Pipeline
 
@@ -55,4 +82,4 @@ Input and output hashes in `data/processed/run_config.json`. Python packages in 
 
 Online convenience sample with some repeated form submissions (removed), young (median age ≈ 24), ~70 % female, 58 % from São Paulo, collected during the COVID-19 pandemic; results do not generalise to the Brazilian population.
 
-> Modelling code is not in the repository yet (to be added later).
+> Modelling code is in `src/teste/` as test work (see above) until the group adopts it.

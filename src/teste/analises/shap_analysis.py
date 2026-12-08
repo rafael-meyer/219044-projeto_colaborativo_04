@@ -5,7 +5,7 @@ For each target (SRQ-20 >= 7 classification; UCLA score regression):
   with the same grid and inner CV as run_blocks.py, then TreeSHAP on all 302 people;
 - Linear model (logistic / Ridge), tuned the same way; coefficients on standardised predictors.
 Importance is also summed by block. SHAP shows how the fitted model uses each variable, not causal effects.
-Outputs in teste/analises/results/ and teste/analises/figures/.
+Outputs in results/tables/teste/ and results/figures/teste/.
 """
 import argparse, sys
 from pathlib import Path
@@ -27,10 +27,11 @@ BLOCK_NAME = {1: "sociodemographic", 2: "objective habits", 3: "perceptions"}
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="data/processed/data_clean.csv")
-    ap.add_argument("--blocks", default="teste/blocos.csv")
-    ap.add_argument("--out", default="teste/analises")
+    ap.add_argument("--blocks", default="src/src/teste/blocos.csv")
+    ap.add_argument("--tables", default="results/tables/teste")
+    ap.add_argument("--figures", default="results/figures/teste")
     a = ap.parse_args()
-    res_dir, fig_dir = Path(a.out) / "results", Path(a.out) / "figures"
+    res_dir, fig_dir = Path(a.tables), Path(a.figures)
     res_dir.mkdir(parents=True, exist_ok=True); fig_dir.mkdir(parents=True, exist_ok=True)
     X, targets, _, cols = load(a.data, a.blocks)
     bl = pd.read_csv(a.blocks).set_index("variable")

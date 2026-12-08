@@ -8,7 +8,7 @@ Final project for *Introdução à Ciência de Dados* (219044, PGMC/UFJF).
 
 - Igor Lima
 - Rafael Meyer
-- *(third member: to be added)*
+- Luciana Fernandes
 
 ## Requirements and installation
 

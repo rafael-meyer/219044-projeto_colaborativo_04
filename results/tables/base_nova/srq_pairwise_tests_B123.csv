@@ -1,0 +1,7 @@
+comparison,mean_diff,wilcoxon_p,holm_p
+TabPFN vs CatBoost,0.0354,0.0,0.0
+TabPFN vs LightGBM,0.0395,0.0002,0.0007
+TabPFN vs Linear,0.0038,0.4195,0.4195
+TabPFN vs MLP,0.0517,0.0002,0.0007
+TabPFN vs RandomForest,0.0145,0.0003,0.0007
+TabPFN vs XGBoost,0.0335,0.0,0.0

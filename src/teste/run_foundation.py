@@ -5,12 +5,14 @@ Missing predictors are imputed with the training-fold median. Weights: Prior-Lab
 file tabpfn-v2-classifier-finetuned-zk73skhh.ckpt (29,009,539 bytes);
 Prior-Labs/TabPFN-v2-reg, file tabpfn-v2-regressor.ckpt (44,390,977 bytes); tabpfn==2.1.3.
 """
-import argparse, json, time
+import argparse, json, sys, time
+from pathlib import Path
 
 import numpy as np
 from sklearn.impute import SimpleImputer
 
-from run_blocks import load, metrics
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_blocks import load, metrics  # noqa: E402
 
 
 def main():

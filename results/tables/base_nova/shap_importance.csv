@@ -1,0 +1,67 @@
+target,variable,block,mean_abs_shap_rf,std_coef_linear,share_of_shap
+srq,dissatisfied_self,perceptions,0.0559,0.1139,0.1509
+srq,appearance_concern,perceptions,0.0375,0.0905,0.1013
+srq,age,sociodemographic,0.0368,-0.0618,0.0994
+srq,anxious_offline,perceptions,0.0361,0.0892,0.0976
+srq,uses_twitter,objective habits,0.0237,0.0678,0.0641
+srq,parasocial_bond,perceptions,0.0222,0.0677,0.06
+srq,has_partner,sociodemographic,0.0209,-0.0637,0.0566
+srq,physical_activity,sociodemographic,0.0191,-0.0638,0.0516
+srq,works,sociodemographic,0.0169,-0.057,0.0458
+srq,max_offline_min,objective habits,0.0141,-0.0146,0.038
+srq,g_scifi,objective habits,0.0105,0.0458,0.0284
+srq,sex,sociodemographic,0.0085,0.0528,0.0229
+srq,religious_belief,sociodemographic,0.0083,-0.0472,0.0223
+srq,sad_series_end,perceptions,0.0081,0.0529,0.022
+srq,stream_h_day,objective habits,0.0079,0.0335,0.0213
+srq,g_mystery,objective habits,0.0059,0.0341,0.016
+srq,g_reality,objective habits,0.0057,0.0388,0.0155
+srq,g_drama,objective habits,0.0044,0.0196,0.012
+srq,episodes_in_row,objective habits,0.004,0.0272,0.0109
+srq,stream_days_week,objective habits,0.0038,0.0113,0.0102
+srq,g_documentary,objective habits,0.0033,0.0189,0.009
+srq,g_romance,objective habits,0.0032,0.0159,0.0086
+srq,social_min_day,objective habits,0.0027,0.0136,0.0073
+srq,uses_facebook,objective habits,0.0023,0.0215,0.0063
+srq,g_horror,objective habits,0.0018,0.0192,0.0047
+srq,g_comedy,objective habits,0.0018,-0.0176,0.0047
+srq,studies,sociodemographic,0.0017,-0.0089,0.0046
+srq,uses_dating_apps,objective habits,0.0011,0.0366,0.003
+srq,g_action,objective habits,0.001,-0.0056,0.0028
+srq,compares_others,objective habits,0.0005,-0.0028,0.0014
+srq,lives_alone,sociodemographic,0.0002,-0.017,0.0006
+srq,uses_instagram,objective habits,0.0001,0.0003,0.0003
+srq,uses_whatsapp,objective habits,0.0,-0.0354,0.0
+ucla,dissatisfied_self,perceptions,2.626,1.6657,0.2238
+ucla,appearance_concern,perceptions,1.6808,1.5156,0.1433
+ucla,age,sociodemographic,1.2536,-0.2495,0.1069
+ucla,physical_activity,sociodemographic,1.0484,-0.8464,0.0894
+ucla,anxious_offline,perceptions,0.5999,1.0999,0.0511
+ucla,episodes_in_row,objective habits,0.546,0.6539,0.0465
+ucla,max_offline_min,objective habits,0.5344,-0.4107,0.0456
+ucla,g_action,objective habits,0.4092,-0.7991,0.0349
+ucla,stream_days_week,objective habits,0.3342,0.1951,0.0285
+ucla,parasocial_bond,perceptions,0.3124,0.6179,0.0266
+ucla,sad_series_end,perceptions,0.3024,0.7985,0.0258
+ucla,g_drama,objective habits,0.2895,0.5574,0.0247
+ucla,stream_h_day,objective habits,0.2575,0.6622,0.0219
+ucla,g_mystery,objective habits,0.2177,0.0337,0.0186
+ucla,g_comedy,objective habits,0.177,-0.488,0.0151
+ucla,g_documentary,objective habits,0.1454,0.3172,0.0124
+ucla,social_min_day,objective habits,0.1376,0.126,0.0117
+ucla,g_horror,objective habits,0.1346,0.7421,0.0115
+ucla,works,sociodemographic,0.1288,-0.4667,0.011
+ucla,studies,sociodemographic,0.1017,-0.3181,0.0087
+ucla,sex,sociodemographic,0.1003,0.5843,0.0085
+ucla,religious_belief,sociodemographic,0.0771,-0.077,0.0066
+ucla,uses_twitter,objective habits,0.0715,0.1636,0.0061
+ucla,g_scifi,objective habits,0.0559,-0.147,0.0048
+ucla,g_romance,objective habits,0.0532,-0.1166,0.0045
+ucla,uses_instagram,objective habits,0.046,-1.0019,0.0039
+ucla,has_partner,sociodemographic,0.034,0.022,0.0029
+ucla,uses_facebook,objective habits,0.0274,0.0292,0.0023
+ucla,g_reality,objective habits,0.0134,0.0465,0.0011
+ucla,compares_others,objective habits,0.0065,0.2051,0.0006
+ucla,uses_dating_apps,objective habits,0.0061,0.3209,0.0005
+ucla,lives_alone,sociodemographic,0.0041,-0.2255,0.0003
+ucla,uses_whatsapp,objective habits,0.0,0.0168,0.0

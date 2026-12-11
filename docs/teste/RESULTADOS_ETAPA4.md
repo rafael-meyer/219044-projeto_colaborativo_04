@@ -128,3 +128,14 @@ Script: `src/teste/analises/treatment_variants.py` (`python run_models.py --task
 ## Decisão do grupo (11/12/2026)
 
 Base principal passa a ser `data/processed/data_clean2_no_nan.csv` (298 pessoas). As bases anteriores foram movidas, sem alteração, para `data/processed/old/` (`data_clean.csv`, `data_clean_no_nan.csv`) e `data/processed/old/teste/` (`data_clean_with_duplicates.csv`, `data_clean2_no_nan_sem_horas.csv`). `data/data.csv` foi refeito a partir da nova base (`python read_data.py --build`). Os scripts de `src/teste/` continuam lendo `old/data_clean.csv` por padrão, para reproduzir os resultados acima.
+
+## Modelagem completa na base nova, sem horas (11/12/2026)
+
+Base `data/processed/data_clean2_no_nan.csv` (298 pessoas), blocos `src/teste/blocos_sem_horas.csv` (33 preditores). Resultados em `results/base_nova/` (JSON e `report_blocks.md`), `results/tables/base_nova/` e `results/figures/base_nova/`. Comandos:
+`python run_models.py --task blocks --data data/processed/data_clean2_no_nan.csv --blocks src/teste/blocos_sem_horas.csv --output results/base_nova/blocks_results.json`, depois `--task foundation` (mesmos argumentos, `--results`), `python analyze_results.py --task report --input results/base_nova/blocks_results.json --sub base_nova` e `--task shap` com `--tables/--figures results/.../base_nova`.
+
+- SRQ (AUC, 5×5, B123): TabPFN 0,785; Linear 0,782; RF 0,771; XGBoost 0,752; CatBoost 0,750; LightGBM 0,746; MLP 0,734. TabPFN × Linear: p Holm 0,42 (empate); TabPFN supera os demais (p Holm ≤ 0,001).
+- UCLA (R², B123): RF 0,127; CatBoost 0,119; TabPFN 0,113; XGBoost 0,113; Linear 0,111; LightGBM 0,101; MLP 0,028. RF só difere do MLP (p Holm < 0,001).
+- Ganho dos blocos: hábitos objetivos ≈ 0 (IC cruza 0 na maioria; só TabPFN no SRQ +0,023 [0,006; 0,042]); percepções +0,07 a +0,11 AUC e +0,11 a +0,15 R², IC acima de 0 em todos os modelos.
+- SHAP (RF): percepções 43% (SRQ) e 47% (UCLA); sociodemográficos 30% e 23%; hábitos 26% e 30%. Principal variável: insatisfação consigo.
+- Conclusões iguais às da base antiga.

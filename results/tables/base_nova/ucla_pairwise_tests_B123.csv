@@ -1,0 +1,7 @@
+comparison,mean_diff,wilcoxon_p,holm_p
+RandomForest vs CatBoost,0.0076,0.173,0.5189
+RandomForest vs LightGBM,0.0255,0.0626,0.2579
+RandomForest vs Linear,0.0162,0.173,0.5189
+RandomForest vs MLP,0.0988,0.0001,0.0005
+RandomForest vs TabPFN,0.0141,0.2411,0.5189
+RandomForest vs XGBoost,0.0138,0.0516,0.2579

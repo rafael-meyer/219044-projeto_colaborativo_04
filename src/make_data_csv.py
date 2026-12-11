@@ -7,11 +7,13 @@ ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("--clean", default="data/processed/data_clean2_no_nan.csv")
 ap.add_argument("--dictionary", default="data/processed/data_dictionary.csv")
 ap.add_argument("--output", default="data/data.csv")
+ap.add_argument("--drop", nargs="*", default=["study_work_h_week"],
+                help="predictors left out (default: study_work_h_week, unit per day/per week ambiguous)")
 a = ap.parse_args()
 
 df = pd.read_csv(a.clean)
 dd = pd.read_csv(a.dictionary)
-features = dd.query("role == 'feature'").variable.tolist()
+features = [v for v in dd.query("role == 'feature'").variable if v not in a.drop]
 out = df[features].copy()
 out["sex"] = out["sex"].map({"female": 1, "male": 0})          # 1 = female
 out["group_state_sp"] = df["region_group"].map({"SP": 1, "other": 0})

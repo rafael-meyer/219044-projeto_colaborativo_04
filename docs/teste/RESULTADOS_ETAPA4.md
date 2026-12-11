@@ -109,3 +109,11 @@ Script: `src/teste/analises/treatment_variants.py` (`python run_models.py --task
 - SHAP (RF, base atual): `study_work_h_week` é a 15ª de 34 variáveis no SRQ (2,1% do SHAP total) e a 14ª na UCLA (1,8%).
 - Sem a coluna, os quatro modelos melhoram um pouco, todos com IC 95% acima de 0: SRQ Linear +0,002 AUC [0,000; 0,004], SRQ RF +0,005 [0,001; 0,009], UCLA Linear +0,003 R² [0,001; 0,005], UCLA RF +0,013 [0,007; 0,019].
 - Leitura: a coluna, ambígua quanto à unidade, acrescenta mais ruído que informação; retirá-la resolve a dúvida do ×5 e melhora levemente a previsão.
+
+## Base do grupo (data_clean2_no_nan) × base atual, ambas sem horas (11/12/2026)
+
+`python src/teste/analises/compare_clean2.py` → `data/processed/teste/data_clean2_no_nan_sem_horas.csv` e `results/tables/teste/clean2_*.csv`.
+
+- Base do grupo: 298 pessoas (sem os NumIDs 28, 55, 84, 248); alvos idênticos à base atual nas pessoas em comum.
+- Diferenças nas 298 pessoas em comum: 61 de 9.834 células (0,6%); 49 são vazios preenchidos (sexo 4, idade 11, tempo de streaming 16, etc.) e 23 são episódios/gêneros zerados pela regra de pergunta-filtro.
+- Previsão (mesmos 25 splits, mesmas pessoas de teste): diferença entre −0,003 e +0,001, todos os IC 95% cruzando 0. As duas bases são equivalentes para a previsão.

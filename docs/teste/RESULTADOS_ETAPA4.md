@@ -139,3 +139,13 @@ Base `data/processed/data_clean2_no_nan.csv` (298 pessoas), blocos `src/teste/bl
 - Ganho dos blocos: hábitos objetivos ≈ 0 (IC cruza 0 na maioria; só TabPFN no SRQ +0,023 [0,006; 0,042]); percepções +0,07 a +0,11 AUC e +0,11 a +0,15 R², IC acima de 0 em todos os modelos.
 - SHAP (RF): percepções 43% (SRQ) e 47% (UCLA); sociodemográficos 30% e 23%; hábitos 26% e 30%. Principal variável: insatisfação consigo.
 - Conclusões iguais às da base antiga.
+
+## Pergunta "só digital" (TMC, base nova, 11/12/2026)
+
+`python src/teste/run_blocks.py --data data/processed/data_clean2_no_nan.csv --blocks src/teste/blocos_sem_horas.csv --targets srq --block-sets B2 B3 B23 --foundation --output results/base_nova/digital_only.json` e `python src/teste/analises/digital_only_report.py` → `results/tables/base_nova/digital_only_*.csv`, `results/figures/base_nova/digital_only_auc.png`.
+
+- Só digital (hábitos + percepções, 25 preditores): AUC 0,72–0,76 em todos os 7 modelos (Linear 0,764 [0,737; 0,792]; TabPFN 0,756; RF 0,755); limite inferior do IC ≥ 0,69 em todos.
+- Só hábitos: 0,57–0,64 (abaixo de 0,70 em todos). Só percepções: 0,71–0,76.
+- Só digital × sociodemográfico: +0,06 a +0,08 (IC acima de 0 em todos). Só digital × todos os blocos: −0,013 a −0,030 (IC abaixo de 0 em 6 de 7).
+- Generalização (estado/período), Linear: 0,745/0,746.
+- Hipótese: confirmada para o conjunto digital como um todo (discriminação aceitável), mas o poder vem das percepções/autoimagem, não dos hábitos; hábitos sozinhos não atingem 0,70.

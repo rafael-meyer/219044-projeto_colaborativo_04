@@ -30,7 +30,8 @@ from sklearn.neural_network import MLPClassifier, MLPRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-BLOCKS = {"B1": [1], "B12": [1, 2], "B123": [1, 2, 3]}
+BLOCKS = {"B1": [1], "B12": [1, 2], "B123": [1, 2, 3], "B2": [2], "B3": [3], "B23": [2, 3]}
+DEFAULT_SETS = ["B1", "B12", "B123"]
 
 
 def load(clean, blocks_csv):
@@ -123,8 +124,13 @@ def main():
     ap.add_argument("--seeds", type=int, nargs=5, default=[11, 23, 37, 41, 53])
     ap.add_argument("--n-iter", type=int, default=10)
     ap.add_argument("--foundation", action="store_true")
+    ap.add_argument("--foundation-models", nargs="+", default=["TabPFN"], choices=["TabPFN", "TabICL"],
+                    help="foundation models to run with --foundation (each needs its weights available offline)")
+    ap.add_argument("--block-sets", nargs="+", default=DEFAULT_SETS, choices=list(BLOCKS),
+                    help="variable sets to fit (B2 = habits only, B3 = perceptions only, B23 = digital only)")
     a = ap.parse_args()
     X, targets, groups, cols = load(a.data, a.blocks)
+    cols = {k: v for k, v in cols.items() if k in a.block_sets}
     sp = splits(targets["srq"], groups, a.seeds)
     recs = []
     for task in a.targets:
@@ -145,15 +151,22 @@ def main():
             print(f"{task} {name}: {time.time() - t0:.0f}s", flush=True)
         if a.foundation:
             for name, make in foundation(task, a.seeds[0]).items():
-                for blk, cl in cols.items():
-                    for s in sp:
-                        tr, te = np.array(s["train"]), np.array(s["test"])
-                        imp = SimpleImputer(strategy="median").fit(X.iloc[tr][cl])
-                        m = make().fit(imp.transform(X.iloc[tr][cl]), y[tr])
-                        p = m.predict_proba(imp.transform(X.iloc[te][cl]))[:, 1] if task == "srq" else m.predict(imp.transform(X.iloc[te][cl]))
-                        recs.append(dict(target=task, model=name, family="foundation", block=blk, scenario=s["scenario"], seed=s["seed"],
-                                         fold=s["fold"], y_true=y[te].tolist(), y_pred=np.round(p, 6).tolist(), metrics=metrics(task, y[te], p)))
-                print(f"{task} {name} done", flush=True)
+                if name not in a.foundation_models:
+                    continue
+                try:
+                    new = []
+                    for blk, cl in cols.items():
+                        for s in sp:
+                            tr, te = np.array(s["train"]), np.array(s["test"])
+                            imp = SimpleImputer(strategy="median").fit(X.iloc[tr][cl])
+                            m = make().fit(imp.transform(X.iloc[tr][cl]), y[tr])
+                            p = m.predict_proba(imp.transform(X.iloc[te][cl]))[:, 1] if task == "srq" else m.predict(imp.transform(X.iloc[te][cl]))
+                            new.append(dict(target=task, model=name, family="foundation", block=blk, scenario=s["scenario"], seed=s["seed"],
+                                            fold=s["fold"], y_true=y[te].tolist(), y_pred=np.round(p, 6).tolist(), metrics=metrics(task, y[te], p)))
+                    recs += new
+                    print(f"{task} {name} done", flush=True)
+                except Exception as e:  # e.g. weights not available offline: skip this model, keep the rest
+                    print(f"{task} {name} skipped: {type(e).__name__}: {str(e)[:200]}", flush=True)
     Path(a.output).parent.mkdir(parents=True, exist_ok=True)
     json.dump(dict(created_utc=datetime.now(timezone.utc).isoformat(), protocol=__doc__.strip(), data=a.data, seeds=a.seeds,
                    n_iter=a.n_iter, blocks=cols, n_rows=len(X), splits=sp, results=recs,

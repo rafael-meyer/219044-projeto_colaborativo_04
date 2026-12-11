@@ -1,0 +1,9 @@
+variant,target,model,metric,n_scored_per_fold,value,main_same_people,diff_vs_main,ci_low,ci_high,share_splits_better
+main,srq,Linear,roc_auc,60.4,0.7844,0.7844,0.0,0.0,0.0,0.0
+main,srq,RandomForest,roc_auc,60.4,0.7645,0.7645,0.0,0.0,0.0,0.0
+main,ucla,Linear,r2,60.4,0.1033,0.1033,0.0,0.0,0.0,0.0
+main,ucla,RandomForest,r2,60.4,0.1411,0.1411,0.0,0.0,0.0,0.0
+drop_hours,srq,Linear,roc_auc,60.4,0.7866,0.7844,0.0021,0.0003,0.0042,0.48
+drop_hours,srq,RandomForest,roc_auc,60.4,0.7691,0.7645,0.0046,0.0007,0.0086,0.72
+drop_hours,ucla,Linear,r2,60.4,0.106,0.1033,0.0027,0.0007,0.0051,0.56
+drop_hours,ucla,RandomForest,r2,60.4,0.1536,0.1411,0.0125,0.0065,0.0191,0.84

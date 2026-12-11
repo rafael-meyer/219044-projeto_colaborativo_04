@@ -101,3 +101,11 @@ Script: `src/teste/analises/treatment_variants.py` (`python run_models.py --task
 - Indicador de faltante piorou o modelo Linear (SRQ −0,007 AUC; UCLA −0,015 R²); MICE ficou igual ao atual, exceto RF na UCLA (−0,005).
 - Relatório do grupo completo: única melhora com IC acima de 0 foi RF na UCLA (+0,007, IC [0,001; 0,013]), mas essa variante imputa antes de separar treino e teste (vazamento), então o ganho não pode ser atribuído ao tratamento.
 - Conclusão: manter a limpeza atual com mediana/moda dentro do fold; sem indicador de faltante; ×5 e exclusões não se justificam pelo desempenho.
+
+## Retirar a coluna de horas de estudo/trabalho (11/12/2026)
+
+`python run_models.py --task treatment --variants main drop_hours --suffix _drop_hours` → `results/tables/teste/treatment_summary_drop_hours.csv`.
+
+- SHAP (RF, base atual): `study_work_h_week` é a 15ª de 34 variáveis no SRQ (2,1% do SHAP total) e a 14ª na UCLA (1,8%).
+- Sem a coluna, os quatro modelos melhoram um pouco, todos com IC 95% acima de 0: SRQ Linear +0,002 AUC [0,000; 0,004], SRQ RF +0,005 [0,001; 0,009], UCLA Linear +0,003 R² [0,001; 0,005], UCLA RF +0,013 [0,007; 0,019].
+- Leitura: a coluna, ambígua quanto à unidade, acrescenta mais ruído que informação; retirá-la resolve a dúvida do ×5 e melhora levemente a previsão.

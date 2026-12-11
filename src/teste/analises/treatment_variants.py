@@ -11,6 +11,7 @@ Variants:
   filter_rule        0 streaming days -> stream_h_day and episodes_in_row = 0; neither studies nor works ->
                      study_work_h_week = 0 (genres untouched)
   hours_log          study_work_h_week -> log(1 + x)
+  drop_hours         study_work_h_week removed from the predictors
   hours_x5           study_work_h_week x5 for the 37 NumIDs listed in the group's treatment report
   impute_indicator   median imputation + missing-value indicators, inside each fold
   impute_mice        iterative imputation (MICE), inside each fold
@@ -47,7 +48,7 @@ X5_IDS = [4, 11, 12, 13, 21, 26, 29, 38, 53, 61, 66, 73, 74, 76, 77, 87, 88, 94,
           172, 173, 175, 177, 186, 205, 246, 250, 262, 276, 281, 291, 314]
 REPORT_DROP_IDS = [55, 84, 28, 248]
 GENRES = ["g_comedy", "g_drama", "g_scifi", "g_action", "g_mystery", "g_reality", "g_romance", "g_documentary", "g_horror"]
-VARIANTS = ["main", "filter_rule", "hours_log", "hours_x5", "impute_indicator", "impute_mice",
+VARIANTS = ["main", "filter_rule", "hours_log", "drop_hours", "hours_x5", "impute_indicator", "impute_mice",
             "drop_report_ids", "complete_cases", "report_full", "proposal_full"]
 
 
@@ -89,6 +90,8 @@ def make_variant(name, X, ids):
         X = filter_rule(X, ids)
     if name in ("hours_log", "proposal_full"):
         X["study_work_h_week"] = np.log1p(X.study_work_h_week)
+    if name == "drop_hours":
+        X = X.drop(columns="study_work_h_week")
     if name in ("hours_x5", "report_full"):
         X.loc[ids.isin(X5_IDS).to_numpy(), "study_work_h_week"] *= 5
     if name == "report_full":
@@ -123,6 +126,7 @@ def main():
     ap.add_argument("--blocks", default="src/teste/blocos.csv")
     ap.add_argument("--out", default="results/tables/teste")
     ap.add_argument("--variants", nargs="+", default=VARIANTS, choices=VARIANTS)
+    ap.add_argument("--suffix", default="", help="added to the output file names")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 
@@ -160,7 +164,7 @@ def main():
                          value=score(task, y, p[ok]), main_same_people=score(task, y, pm[ok])))
     d = pd.DataFrame(rows)
     d["diff_vs_main"] = d.value - d.main_same_people
-    d.to_csv(out / "treatment_per_split.csv", index=False)
+    d.to_csv(out / f"treatment_per_split{a.suffix}.csv", index=False)
 
     summ = []
     for (var, task, mname), g in d.groupby(["variant", "target", "model"], sort=False):
@@ -170,7 +174,7 @@ def main():
                          main_same_people=g.main_same_people.mean(), diff_vs_main=g.diff_vs_main.mean(),
                          ci_low=lo, ci_high=hi, share_splits_better=(g.diff_vs_main > 0).mean()))
     s = pd.DataFrame(summ).round(4)
-    s.to_csv(out / "treatment_summary.csv", index=False)
+    s.to_csv(out / f"treatment_summary{a.suffix}.csv", index=False)
     print(s.to_string(index=False))
 
 

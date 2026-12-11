@@ -117,3 +117,10 @@ Script: `src/teste/analises/treatment_variants.py` (`python run_models.py --task
 - Base do grupo: 298 pessoas (sem os NumIDs 28, 55, 84, 248); alvos idênticos à base atual nas pessoas em comum.
 - Diferenças nas 298 pessoas em comum: 61 de 9.834 células (0,6%); 49 são vazios preenchidos (sexo 4, idade 11, tempo de streaming 16, etc.) e 23 são episódios/gêneros zerados pela regra de pergunta-filtro.
 - Previsão (mesmos 25 splits, mesmas pessoas de teste): diferença entre −0,003 e +0,001, todos os IC 95% cruzando 0. As duas bases são equivalentes para a previsão.
+
+## Script de classificação do grupo nas duas bases (target_cmd, 11/12/2026)
+
+`python src/teste/analises/compare_clean2_classification.py` → `results/tables/teste/clean2_cls_*.csv`. Mesmas 17 variáveis, modelos e grades de `src/train_ml_classification.py`, com mediana dentro do fold e busca reduzida (15 combinações, 3 folds internos, 5×5 externos); 298 pessoas em comum, mesmos splits.
+
+- ROC-AUC, base atual × base do grupo: Logística 0,784 × 0,782; RF 0,769 × 0,771; HistGB 0,755 × 0,754. Todas as diferenças entre −0,006 e +0,006, com IC 95% cruzando 0 (exceto F1 do RF, −0,003, IC [−0,007; −0,000], desprezível).
+- Mesma conclusão da comparação anterior: as bases são equivalentes para prever TMC.

@@ -1,14 +1,14 @@
 """TEST — build the data variant WITH the repeated submissions (for the cleaning-effect analysis).
 
 Runs the cleaning notebook (notebooks/01_limpeza.ipynb) unchanged except DROP_REPEAT_SUBMISSIONS = False,
-in a temporary folder, and saves its data_clean.csv as data/processed/teste/data_clean_with_duplicates.csv.
+in a temporary folder, and saves its data_clean.csv as data/processed/old/teste/data_clean_with_duplicates.csv.
 """
 import json, os, shutil, tempfile
 from pathlib import Path
 
 root = Path.cwd()
 nb = json.load(open(root / "notebooks/01_limpeza.ipynb"))
-out = root / "data/processed/teste"; out.mkdir(parents=True, exist_ok=True)
+out = root / "data/processed/old/teste"; out.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory() as tmp:
     shutil.copy(root / "data/raw/banco_de_dados_20250720.csv", tmp)
     os.chdir(tmp)

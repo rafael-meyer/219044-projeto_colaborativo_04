@@ -2,7 +2,7 @@
 
 Pasta de testes para a pergunta escolhida pelo grupo: **quanto os hábitos de redes sociais e streaming acrescentam à previsão de sofrimento mental (SRQ-20) e de solidão (UCLA-BR), além dos dados sociodemográficos?**
 
-Nada aqui altera os arquivos da raiz do repositório. A entrada é `data/processed/data_clean.csv` (lida, não modificada).
+Nada aqui altera os arquivos da raiz do repositório. A entrada dos experimentos de teste é a base antiga `data/processed/old/data_clean.csv` (lida, não modificada), com a qual os resultados guardados foram calculados. Desde 11/12/2026 a base principal do grupo é `data/processed/data_clean2_no_nan.csv`.
 
 ## Onde ficam os arquivos (estrutura pedida pelo professor)
 
@@ -16,7 +16,7 @@ Todo o experimento fica em subpastas `teste/`, separado do que é oficial do gru
 | `src/teste/report_blocks.py` | Lê o JSON e gera `results/teste/report_blocks.md`, as tabelas em `results/tables/teste/` e as figuras PNG/PDF em `results/figures/teste/` |
 | `src/teste/qualidade/quality_report.py` | Etapa 2: gera `results/teste/qualidade/` (`achados.csv`, `artigo_vs_dados.csv` e `qualidade.md`, com o FAIR) |
 | `src/teste/analises/` | Etapa 4: `shap_analysis.py`, `replicate_authors.py`, `make_variants.py` e `sensitivity.py`. As tabelas vão para `results/tables/teste/` e as figuras para `results/figures/teste/` |
-| `data/processed/teste/data_clean_with_duplicates.csv` | Variante da limpeza que mantém os envios repetidos (318 linhas) |
+| `data/processed/old/teste/data_clean_with_duplicates.csv` | Variante da limpeza que mantém os envios repetidos (318 linhas) |
 | `docs/teste/` | `PLANO_ANALISE.md` (plano travado), `email_autoras.md` (rascunho, não enviado), `RESULTADOS_ETAPA4.md` e este README |
 
 ## Desenho

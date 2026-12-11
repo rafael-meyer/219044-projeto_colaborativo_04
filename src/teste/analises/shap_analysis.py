@@ -26,7 +26,7 @@ BLOCK_NAME = {1: "sociodemographic", 2: "objective habits", 3: "perceptions"}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--data", default="data/processed/data_clean.csv")
+    ap.add_argument("--data", default="data/processed/old/data_clean.csv")
     ap.add_argument("--blocks", default="src/teste/blocos.csv")
     ap.add_argument("--tables", default="results/tables/teste")
     ap.add_argument("--figures", default="results/figures/teste")

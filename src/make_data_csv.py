@@ -1,10 +1,10 @@
-"""Build data/data.csv (numeric predictors + target + group columns) from data/processed/data_clean.csv."""
+"""Build data/data.csv (numeric predictors + target + group columns) from data/processed/data_clean2_no_nan.csv."""
 import argparse
 
 import pandas as pd
 
 ap = argparse.ArgumentParser(description=__doc__)
-ap.add_argument("--clean", default="data/processed/data_clean.csv")
+ap.add_argument("--clean", default="data/processed/data_clean2_no_nan.csv")
 ap.add_argument("--dictionary", default="data/processed/data_dictionary.csv")
 ap.add_argument("--output", default="data/data.csv")
 a = ap.parse_args()

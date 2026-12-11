@@ -60,7 +60,7 @@ def main():
     ap.add_argument("--data", default=str(DEFAULT_DATA))
     ap.add_argument("--target", default=DEFAULT_TARGET)
     ap.add_argument("--build", action="store_true",
-                    help="first rebuild data/data.csv from data/processed/data_clean.csv (src/make_data_csv.py)")
+                    help="first rebuild data/data.csv from data/processed/data_clean2_no_nan.csv (src/make_data_csv.py)")
     a = ap.parse_args()
     if a.build:
         subprocess.run([sys.executable, "src/make_data_csv.py", "--output", a.data], check=True)

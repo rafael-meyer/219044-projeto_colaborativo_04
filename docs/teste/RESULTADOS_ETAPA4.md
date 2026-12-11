@@ -124,3 +124,7 @@ Script: `src/teste/analises/treatment_variants.py` (`python run_models.py --task
 
 - ROC-AUC, base atual × base do grupo: Logística 0,784 × 0,782; RF 0,769 × 0,771; HistGB 0,755 × 0,754. Todas as diferenças entre −0,006 e +0,006, com IC 95% cruzando 0 (exceto F1 do RF, −0,003, IC [−0,007; −0,000], desprezível).
 - Mesma conclusão da comparação anterior: as bases são equivalentes para prever TMC.
+
+## Decisão do grupo (11/12/2026)
+
+Base principal passa a ser `data/processed/data_clean2_no_nan.csv` (298 pessoas). As bases anteriores foram movidas, sem alteração, para `data/processed/old/` (`data_clean.csv`, `data_clean_no_nan.csv`) e `data/processed/old/teste/` (`data_clean_with_duplicates.csv`, `data_clean2_no_nan_sem_horas.csv`). `data/data.csv` foi refeito a partir da nova base (`python read_data.py --build`). Os scripts de `src/teste/` continuam lendo `old/data_clean.csv` por padrão, para reproduzir os resultados acima.

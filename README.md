@@ -57,7 +57,8 @@ run_models.py         train and evaluate the models
 analyze_results.py    summarise and compare results; tables and figures
 data/data.csv         numeric predictors + target_cmd + group columns
 data/raw/             original SciELO Data package, unchanged (CSV + codebook PDFs + README)
-data/processed/       data_clean.csv, data_dictionary.csv, cleaning_log.csv, run_config.json (SHA-256 hashes), imputed versions
+data/processed/       data_clean2_no_nan.csv (main base, 298 people), data_dictionary.csv, cleaning_log.csv, run_config.json
+data/processed/old/   earlier bases kept for reference (data_clean.csv, data_clean_no_nan.csv, old/teste/)
 notebooks/            01_limpeza.ipynb (cleaning, explained step by step)
 src/                  reusable code: make_data_csv.py, group drafts (train_ml*.py)
 results/              outputs: figures/, tables/
@@ -65,7 +66,7 @@ tests/                simple checks (pytest)
 docs/                 supporting material
 ```
 
-Everything in a `teste/` subfolder (`src/teste/`, `results/teste/`, `results/tables/teste/`, `results/figures/teste/`, `data/processed/teste/`, `docs/teste/`) is test work, not yet adopted as the group's official version: the incremental-blocks experiment, data-quality report, SHAP, replication of the authors' model and sensitivity analyses. See `docs/teste/README_teste.md`.
+Everything in a `teste/` subfolder (`src/teste/`, `results/teste/`, `results/tables/teste/`, `results/figures/teste/`, `data/processed/old/teste/`, `docs/teste/`) is test work, not yet adopted as the group's official version: the incremental-blocks experiment, data-quality report, SHAP, replication of the authors' model and sensitivity analyses. See `docs/teste/README_teste.md`.
 
 ## Pipeline
 

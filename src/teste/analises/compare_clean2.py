@@ -1,6 +1,6 @@
 """TEST — group base data_clean2_no_nan.csv vs current base data_clean.csv, both without study_work_h_week.
 
-1. Writes data/processed/teste/data_clean2_no_nan_sem_horas.csv (the group's file minus study_work_h_week;
+1. Writes data/processed/old/teste/data_clean2_no_nan_sem_horas.csv (the group's file minus study_work_h_week;
    the original file is not changed).
 2. Cell-by-cell comparison of the two bases on the people they share (by id).
 3. Prediction: blocks 1+2+3 without study_work_h_week; Linear (logistic / Ridge, tuned in inner 3-fold) and
@@ -27,11 +27,11 @@ SEEDS = [11, 23, 37, 41, 53]
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--current", default="data/processed/data_clean.csv")
+    ap.add_argument("--current", default="data/processed/old/data_clean.csv")
     ap.add_argument("--group", default="data/processed/data_clean2_no_nan.csv")
     ap.add_argument("--blocks", default="src/teste/blocos.csv")
     ap.add_argument("--out", default="results/tables/teste")
-    ap.add_argument("--data-out", default="data/processed/teste/data_clean2_no_nan_sem_horas.csv")
+    ap.add_argument("--data-out", default="data/processed/old/teste/data_clean2_no_nan_sem_horas.csv")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 

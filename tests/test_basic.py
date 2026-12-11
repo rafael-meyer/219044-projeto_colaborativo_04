@@ -27,7 +27,7 @@ def test_no_srq_items_as_predictors():
 
 def test_blocks_file_is_valid():
     b = pd.read_csv(ROOT / "src/teste/blocos.csv")
-    clean = pd.read_csv(ROOT / "data/processed/data_clean.csv", nrows=5)
+    clean = pd.read_csv(ROOT / "data/processed/data_clean2_no_nan.csv", nrows=5)
     assert set(b.iloc[:, 1].unique()) <= {1, 2, 3}
     missing = set(b.iloc[:, 0]) - set(clean.columns)
     assert not missing, missing

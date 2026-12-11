@@ -44,8 +44,8 @@ def fit_or(df, cutoff):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--clean", default="data/processed/data_clean.csv")
-    ap.add_argument("--with-dups", default="data/processed/teste/data_clean_with_duplicates.csv")
+    ap.add_argument("--clean", default="data/processed/old/data_clean.csv")
+    ap.add_argument("--with-dups", default="data/processed/old/teste/data_clean_with_duplicates.csv")
     ap.add_argument("--blocks", default="src/teste/blocos.csv")
     ap.add_argument("--blocks-results", default="results/teste/blocks_results.json")
     ap.add_argument("--out", default="results/tables/teste")

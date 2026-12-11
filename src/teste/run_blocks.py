@@ -116,7 +116,7 @@ def metrics(task, y, p):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--data", default="data/processed/data_clean.csv")
+    ap.add_argument("--data", default="data/processed/old/data_clean.csv")
     ap.add_argument("--blocks", default="src/teste/blocos.csv")
     ap.add_argument("--output", default="results/teste/blocks_results.json")
     ap.add_argument("--targets", nargs="+", default=["srq", "ucla"], choices=["srq", "ucla"])

@@ -64,7 +64,7 @@ def prep():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--current", default="data/processed/data_clean.csv")
+    ap.add_argument("--current", default="data/processed/old/data_clean.csv")
     ap.add_argument("--group", default="data/processed/data_clean2_no_nan.csv")
     ap.add_argument("--n-iter", type=int, default=15)
     ap.add_argument("--inner", type=int, default=3)

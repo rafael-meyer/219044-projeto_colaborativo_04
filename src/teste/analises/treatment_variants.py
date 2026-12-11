@@ -122,7 +122,7 @@ def boot_ci(x, n=5000, seed=0):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", default="data/processed/data_clean.csv")
+    ap.add_argument("--data", default="data/processed/old/data_clean.csv")
     ap.add_argument("--blocks", default="src/teste/blocos.csv")
     ap.add_argument("--out", default="results/tables/teste")
     ap.add_argument("--variants", nargs="+", default=VARIANTS, choices=VARIANTS)

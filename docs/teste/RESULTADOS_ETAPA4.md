@@ -90,3 +90,14 @@ Linear (ajustado) e Random Forest (parâmetros fixos), validação 5×5. "Ganho"
 - **Random Forest das análises de sensibilidade:** usa parâmetros fixos para caber no tempo. Os números dele diferem um pouco do experimento principal, que ajusta os parâmetros em cada divisão.
 - **Modelo das autoras:** reproduzimos como regressão logística comum. O GAMLSS binomial com ligação logit equivale a ela para um alvo binário, mas detalhes do ajuste original podem diferir.
 - **Base "raw_318":** é a nossa melhor aproximação da base analisada no artigo, não a base exata.
+
+## Teste das opções de tratamento (11/12/2026)
+
+Script: `src/teste/analises/treatment_variants.py` (`python run_models.py --task treatment`). Tabelas: `results/tables/teste/treatment_summary.csv` e `treatment_per_split.csv`. Blocos 1+2+3; 25 splits aleatórios (5 folds × 5 seeds); cada variante comparada com a limpeza atual nas mesmas pessoas de teste, com IC 95% por bootstrap da diferença.
+
+- Todas as diferenças ficaram pequenas: no máximo 0,013 de AUC e 0,016 de R².
+- Retirar dados não melhorou a previsão. Casos completos piorou o RF no SRQ (−0,013 AUC, IC [−0,019; −0,006]); tirar os NumIDs 55/84/28/248 piorou o RF no SRQ (−0,007, IC [−0,012; −0,003]) e não mudou a UCLA de forma significativa.
+- Regra de pergunta-filtro, log das horas e ×5: efeito praticamente nulo (|diferença| ≤ 0,003, ICs cruzando ou encostando em 0).
+- Indicador de faltante piorou o modelo Linear (SRQ −0,007 AUC; UCLA −0,015 R²); MICE ficou igual ao atual, exceto RF na UCLA (−0,005).
+- Relatório do grupo completo: única melhora com IC acima de 0 foi RF na UCLA (+0,007, IC [0,001; 0,013]), mas essa variante imputa antes de separar treino e teste (vazamento), então o ganho não pode ser atribuído ao tratamento.
+- Conclusão: manter a limpeza atual com mediana/moda dentro do fold; sem indicador de faltante; ×5 e exclusões não se justificam pelo desempenho.

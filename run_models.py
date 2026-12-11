@@ -8,6 +8,9 @@ Tasks (--task):
   sensitivity          TEST - robustness variants (src/teste/analises/sensitivity.py)
   authors              TEST - replication of the authors' model (src/teste/analises/replicate_authors.py)
   shap                 TEST - SHAP importances (src/teste/analises/shap_analysis.py)
+  treatment            TEST - data-treatment options (filter rule, hours, imputation, dropping rows,
+                       the group report) compared with the current cleaning on the same people
+                       (src/teste/analises/treatment_variants.py)
   variants             TEST - cleaning variant with repeated submissions kept (src/teste/analises/make_variants.py)
   grupo-regressao      group draft, regression (src/train_ml.py)
   grupo-classificacao  group draft, classification (src/train_ml_classification.py)
@@ -26,6 +29,7 @@ TASKS = {
     "sensitivity": "src/teste/analises/sensitivity.py",
     "authors": "src/teste/analises/replicate_authors.py",
     "shap": "src/teste/analises/shap_analysis.py",
+    "treatment": "src/teste/analises/treatment_variants.py",
     "variants": "src/teste/analises/make_variants.py",
     "grupo-regressao": "src/train_ml.py",
     "grupo-classificacao": "src/train_ml_classification.py",

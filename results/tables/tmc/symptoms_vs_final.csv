@@ -1,0 +1,13 @@
+variant,model,metric,diff_vs_final,ci_low,ci_high
+habits_only,Linear,roc_auc,-0.1318,-0.1527,-0.1095
+habits_only,Linear,balanced_accuracy,-0.1261,-0.1491,-0.1029
+habits_only,RandomForest,roc_auc,-0.1344,-0.1539,-0.1148
+habits_only,RandomForest,balanced_accuracy,-0.1118,-0.1343,-0.0878
+no_symptom_like,Linear,roc_auc,-0.0454,-0.0574,-0.033
+no_symptom_like,Linear,balanced_accuracy,-0.0667,-0.0838,-0.0509
+no_symptom_like,RandomForest,roc_auc,-0.0436,-0.0588,-0.028
+no_symptom_like,RandomForest,balanced_accuracy,-0.0579,-0.0791,-0.0368
+no_symptom_noidx,Linear,roc_auc,-0.0519,-0.0651,-0.0378
+no_symptom_noidx,Linear,balanced_accuracy,-0.0771,-0.094,-0.0611
+no_symptom_noidx,RandomForest,roc_auc,-0.0532,-0.0669,-0.0398
+no_symptom_noidx,RandomForest,balanced_accuracy,-0.0472,-0.0641,-0.0309

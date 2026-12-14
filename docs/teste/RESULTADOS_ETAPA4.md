@@ -167,3 +167,11 @@ Base `data/processed/data_clean2_no_nan.csv` (298 pessoas), blocos `src/teste/bl
 - Conjunto final B23i (só digital + índice): Linear AUC 0,771, acurácia balanceada 0,738 (a maior; supera TabICL, XGBoost, CatBoost, LightGBM e MLP com p Holm < 0,01; RF e TabPFN p Holm 0,06). TabPFN AUC 0,775 (empata com o Linear, p Holm 0,52).
 - Generalização (B23i, Linear): estado 0,754; período 0,758.
 - Modelo final (logística, B23i, todos os dados): maiores pesos em índice das percepções, insatisfação consigo, aparência, ansiedade offline, uso do Twitter; percepções = 54% do SHAP.
+
+## Sensibilidade: sem as percepções parecidas com sintomas (14/12/2026)
+
+`python src/teste/tmc/sensitivity_symptoms.py` → `results/tables/tmc/symptoms_*.csv`. Retira `anxious_offline` e `dissatisfied_self` (próximas de itens do SRQ-20); índice recalculado com as 3 restantes.
+
+- Logística: final AUC 0,774 / AB 0,740; sem as 2 percepções 0,729 [0,699; 0,758] / 0,674 (−0,045 AUC; −0,067 AB); sem elas e sem índice 0,722 / 0,663; só hábitos 0,642 / 0,614.
+- Generalização sem as 2 percepções (logística): estado 0,720; período 0,721.
+- Leitura: o modelo continua com discriminação aceitável sem as percepções parecidas com sintomas, e bem acima do modelo só com hábitos; cerca de um terço do ganho das percepções sobre os hábitos vem dessas duas variáveis.

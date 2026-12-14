@@ -1,31 +1,32 @@
-"""Summarise and compare results, with tables and figures (course step 3). Each task runs a script kept in src/.
+"""Summarise and compare results, with tables and figures (course step 3).
 
-Tasks (--task):
-  report   TEST - report on blocks and models from results/teste/blocks_results.json: summary per
-           model and block, block gains with bootstrap CIs, Friedman + Wilcoxon (Holm), composite index
-           (src/teste/report_blocks.py -> results/teste/report_blocks.md, results/tables/teste/,
-           results/figures/teste/)
-  quality  TEST - data-quality findings and article x data check, read from data/raw/
-           (src/teste/qualidade/quality_report.py -> results/teste/qualidade/)
+Default task: tmc — reads results/tables/tmc/metrics_per_split.csv (from run_models.py) and writes summaries with
+95% bootstrap CIs, Friedman and Wilcoxon (Holm) tests, figures, and the coefficients and SHAP values of the final
+model (logistic regression, digital-only set) to results/tables/tmc/, results/figures/tmc/ and results/tmc/report_tmc.md.
 
-Any option after the task is passed to that script, e.g.
-  python analyze_results.py --task report --help
+Other tasks run earlier TEST scripts kept in src/teste/ (any option after the task is passed to that script):
+  report   blocks report (src/teste/report_blocks.py)
+  quality  data-quality findings (src/teste/qualidade/quality_report.py)
 """
 import argparse
 import subprocess
 import sys
 
-TASKS = {
-    "report": "src/teste/report_blocks.py",
-    "quality": "src/teste/qualidade/quality_report.py",
-}
+TEST_TASKS = {"report": "src/teste/report_blocks.py", "quality": "src/teste/qualidade/quality_report.py"}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--task", choices=TASKS, default="report", help="which step to run (default: report)")
+    ap.add_argument("--task", choices=["tmc", *TEST_TASKS], default="tmc", help="default: tmc")
+    ap.add_argument("--data", default="data/processed/data_clean2_no_nan.csv")
+    ap.add_argument("--blocks", default="src/teste/blocos_sem_horas.csv")
+    ap.add_argument("--final-set", default="B23", choices=["B23", "B123"])
     a, rest = ap.parse_known_args()
-    sys.exit(subprocess.run([sys.executable, TASKS[a.task], *rest]).returncode)
+    if a.task != "tmc":
+        sys.exit(subprocess.run([sys.executable, TEST_TASKS[a.task], *rest]).returncode)
+    sys.path.insert(0, "src")
+    from tmc_report import main as report
+    report(a.data, a.blocks, a.final_set)
 
 
 if __name__ == "__main__":

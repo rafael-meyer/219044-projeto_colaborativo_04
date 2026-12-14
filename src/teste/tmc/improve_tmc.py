@@ -6,6 +6,7 @@ Base models, all with median imputation fitted on the training fold:
   Linear        logistic regression, C tuned by inner stratified 3-fold (ROC-AUC)
   RandomForest  RandomizedSearchCV, --n-iter combinations, inner 3-fold
   TabPFN        TabPFN v2 classifier, no tuning (weights must be available offline)
+  TabICL        TabICL classifier (checkpoint tabicl-classifier-v2-20260212.ckpt, --tabicl-path), no tuning
 Ensemble: mean of the three predicted probabilities (soft voting); "Ensemble_LR_TabPFN" = mean of Linear and TabPFN.
 Decision threshold: for every model, out-of-fold probabilities inside the training fold (inner stratified 5-fold,
 same pipeline) give the threshold that maximises Youden's J (sensitivity + specificity - 1); that threshold is
@@ -64,9 +65,26 @@ class TabPFNPipe:
         return self.m.predict_proba(self.imp.transform(X))
 
 
+class TabICLPipe:
+    path = None  # set from --tabicl-path
+
+    def __init__(self, seed):
+        self.seed = seed
+
+    def fit(self, X, y):
+        from tabicl import TabICLClassifier
+        self.imp = SimpleImputer(strategy="median").fit(X)
+        self.m = TabICLClassifier(random_state=self.seed, model_path=self.path,
+                                  allow_auto_download=False).fit(self.imp.transform(X), y)
+        return self
+
+    def predict_proba(self, X):
+        return self.m.predict_proba(self.imp.transform(X))
+
+
 def make(name, seed, n_iter):
     return {"Linear": lambda: linear(seed), "RandomForest": lambda: forest(seed, n_iter),
-            "TabPFN": lambda: TabPFNPipe(seed)}[name]()
+            "TabPFN": lambda: TabPFNPipe(seed), "TabICL": lambda: TabICLPipe(seed)}[name]()
 
 
 def youden(y, p):
@@ -96,7 +114,9 @@ def main():
     ap.add_argument("--n-iter", type=int, default=10, help="random-forest search size")
     ap.add_argument("--scenarios", nargs="+", default=["random", "state", "period"])
     ap.add_argument("--name", default="tmc_threshold_ensemble")
+    ap.add_argument("--tabicl-path", default=str(Path.home() / ".cache/tabicl/tabicl-classifier-v2-20260212.ckpt"))
     a = ap.parse_args()
+    TabICLPipe.path = a.tabicl_path
     Path("results/tmc").mkdir(parents=True, exist_ok=True)
     tdir = Path("results/tables/tmc"); tdir.mkdir(parents=True, exist_ok=True)
 

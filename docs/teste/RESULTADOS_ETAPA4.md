@@ -149,3 +149,12 @@ Base `data/processed/data_clean2_no_nan.csv` (298 pessoas), blocos `src/teste/bl
 - Só digital × sociodemográfico: +0,06 a +0,08 (IC acima de 0 em todos). Só digital × todos os blocos: −0,013 a −0,030 (IC abaixo de 0 em 6 de 7).
 - Generalização (estado/período), Linear: 0,745/0,746.
 - Hipótese: confirmada para o conjunto digital como um todo (discriminação aceitável), mas o poder vem das percepções/autoimagem, não dos hábitos; hábitos sozinhos não atingem 0,70.
+
+## TabICL no TMC, só digital (14/12/2026)
+
+`python src/teste/tmc/improve_tmc.py --models Linear TabICL --name tmc_tabicl --tabicl-path <tabicl-classifier-v2-20260212.ckpt>` → `results/tables/tmc/tmc_tabicl_*.csv`.
+
+- TabICL: AUC 0,760 (Linear 0,765; diferença −0,005, IC [−0,014; 0,003]). Acurácia balanceada com corte ajustado 0,718 (Linear 0,720; diferença −0,002, IC [−0,021; 0,017]).
+- Com corte de 50%, o TabICL já é equilibrado (0,701); o corte ajustado acrescenta pouco (+0,017, IC cruza 0).
+- Generalização: estado 0,749 (Linear 0,750); período 0,712 (Linear 0,750).
+- Conclusão: TabICL empata com o Linear e com o TabPFN; não supera o modelo simples. CARTE não incluído (exige fastText de ~7 GB e foi feito para tabelas com texto).

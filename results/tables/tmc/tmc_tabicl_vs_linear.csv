@@ -1,0 +1,27 @@
+scenario,threshold_rule,model,metric,diff_vs_linear,ci_low,ci_high
+period,0.5,TabICL,roc_auc,-0.0389,,
+period,0.5,TabICL,balanced_accuracy,0.1459,,
+period,0.5,TabICL,sensitivity,-0.2898,,
+period,0.5,TabICL,specificity,0.5816,,
+period,youden,TabICL,roc_auc,-0.0389,,
+period,youden,TabICL,balanced_accuracy,-0.0321,,
+period,youden,TabICL,sensitivity,-0.019,,
+period,youden,TabICL,specificity,-0.0451,,
+random,0.5,TabICL,roc_auc,-0.0054,-0.0137,0.0034
+random,0.5,TabICL,balanced_accuracy,0.1271,0.0988,0.1561
+random,0.5,TabICL,sensitivity,-0.1689,-0.1996,-0.1397
+random,0.5,TabICL,specificity,0.4232,0.3547,0.4907
+random,youden,TabICL,roc_auc,-0.0054,-0.0137,0.0034
+random,youden,TabICL,balanced_accuracy,-0.0017,-0.0214,0.0174
+random,youden,TabICL,sensitivity,-0.0566,-0.0961,-0.018
+random,youden,TabICL,specificity,0.0533,0.0086,0.0963
+state,0.5,TabICL,roc_auc,-0.0009,,
+state,0.5,TabICL,balanced_accuracy,0.1136,,
+state,0.5,TabICL,sensitivity,-0.2388,,
+state,0.5,TabICL,specificity,0.4659,,
+state,youden,TabICL,roc_auc,-0.0009,,
+state,youden,TabICL,balanced_accuracy,0.0027,,
+state,youden,TabICL,sensitivity,-0.0332,,
+state,youden,TabICL,specificity,0.0385,,
+random,youden - 0.5,Linear,balanced_accuracy,0.146,0.1125,0.178
+random,youden - 0.5,TabICL,balanced_accuracy,0.0172,-0.0019,0.037

@@ -158,3 +158,12 @@ Base `data/processed/data_clean2_no_nan.csv` (298 pessoas), blocos `src/teste/bl
 - Com corte de 50%, o TabICL já é equilibrado (0,701); o corte ajustado acrescenta pouco (+0,017, IC cruza 0).
 - Generalização: estado 0,749 (Linear 0,750); período 0,712 (Linear 0,750).
 - Conclusão: TabICL empata com o Linear e com o TabPFN; não supera o modelo simples. CARTE não incluído (exige fastText de ~7 GB e foi feito para tabelas com texto).
+
+## Pipeline principal de TMC (14/12/2026)
+
+`python run_models.py` (src/tmc.py) e `python analyze_results.py` (src/tmc_report.py) → `results/tmc/report_tmc.md`, `results/tables/tmc/`, `results/figures/tmc/`. 8 modelos, corte de Youden escolhido no treino, 25 divisões + estado + período.
+
+- Índices (src/teste/tmc/features_tmc.py): índice das percepções melhora a logística (AUC +0,009 [0,004; 0,013]; acurácia balanceada +0,020 [0,008; 0,034]); subíndices iguais; interações neutras; seleção L1 e "só percepções" pioram.
+- Conjunto final B23i (só digital + índice): Linear AUC 0,771, acurácia balanceada 0,738 (a maior; supera TabICL, XGBoost, CatBoost, LightGBM e MLP com p Holm < 0,01; RF e TabPFN p Holm 0,06). TabPFN AUC 0,775 (empata com o Linear, p Holm 0,52).
+- Generalização (B23i, Linear): estado 0,754; período 0,758.
+- Modelo final (logística, B23i, todos os dados): maiores pesos em índice das percepções, insatisfação consigo, aparência, ansiedade offline, uso do Twitter; percepções = 54% do SHAP.

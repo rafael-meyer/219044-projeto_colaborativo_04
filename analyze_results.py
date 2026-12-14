@@ -20,7 +20,7 @@ def main():
     ap.add_argument("--task", choices=["tmc", *TEST_TASKS], default="tmc", help="default: tmc")
     ap.add_argument("--data", default="data/processed/data_clean2_no_nan.csv")
     ap.add_argument("--blocks", default="src/teste/blocos_sem_horas.csv")
-    ap.add_argument("--final-set", default="B23", choices=["B23", "B123"])
+    ap.add_argument("--final-set", default="B23i", choices=["B23", "B123", "B23i"])
     a, rest = ap.parse_known_args()
     if a.task != "tmc":
         sys.exit(subprocess.run([sys.executable, TEST_TASKS[a.task], *rest]).returncode)

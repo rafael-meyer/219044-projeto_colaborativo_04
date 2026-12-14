@@ -5,7 +5,9 @@ Used by run_models.py (--task tmc) and analyze_results.py (--task tmc).
 Design
   Data      data/processed/data_clean2_no_nan.csv (298 people), predictors from a blocks file
             (default src/teste/blocos_sem_horas.csv, 33 predictors without study/work hours).
-  Sets      B23 = digital only (habits + perceptions, research question); B123 = all blocks.
+  Sets      B23 = digital only (habits + perceptions, research question); B123 = all blocks;
+            B23i = B23 + perception count (sum of the 5 binary perceptions, 0-5; built row by row, no leakage).
+            B23i is the final set (src/teste/tmc/features_tmc.py: the count improved the logistic model).
   Splits    25 random (stratified 5-fold x seeds 11, 23, 37, 41, 53) + state (SP <-> other states)
             + period (Mar-Apr 2020 <-> May 2020 on), the same as src/teste/run_blocks.py.
   Models    Linear (logistic), RandomForest, XGBoost, LightGBM, CatBoost, MLP: hyper-parameters tuned by
@@ -35,7 +37,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "teste"))
 from run_blocks import load, models as tuned_models, splits  # noqa: E402
 
 SEEDS = [11, 23, 37, 41, 53]
-SETS = {"B23": [2, 3], "B123": [1, 2, 3]}
+SETS = {"B23": [2, 3], "B123": [1, 2, 3], "B23i": [2, 3]}  # B23i = B23 + perception count
+PERC = ["dissatisfied_self", "appearance_concern", "anxious_offline", "parasocial_bond", "sad_series_end"]
 TUNED = ["Linear", "RandomForest", "XGBoost", "LightGBM", "CatBoost", "MLP"]
 FOUNDATION = ["TabPFN", "TabICL"]
 
@@ -114,7 +117,9 @@ def run(data, blocks, sets, model_names, n_iter, scenarios, tabicl_path, out_dir
     recs = []
     for st in sets:
         cols = [v for v, b in zip(bl.iloc[:, 0], bl.iloc[:, 1]) if b in SETS[st] and v in X0.columns]
-        X = X0[cols]
+        X = X0[cols].copy()
+        if st == "B23i":
+            X["perc_count"] = X[PERC].sum(axis=1)
         print(f"set {st}: {X.shape[1]} predictors, {len(X)} people, {len(sp)} splits, models {model_names}", flush=True)
         t0 = time.time()
         with open(pdir / f"predictions_{st}.jsonl", "w") as f:
@@ -136,5 +141,12 @@ def run(data, blocks, sets, model_names, n_iter, scenarios, tabicl_path, out_dir
                                         y_true=y[te].tolist(), threshold=thr,
                                         prob={m: np.round(p, 6).tolist() for m, p in probs.items()})) + "\n")
                 print(f"  {st} split {k + 1}/{len(sp)} {s['scenario']} {time.time() - t0:.0f}s", flush=True)
-        pd.DataFrame(recs).to_csv(tdir / "metrics_per_split.csv", index=False)  # saved after each set
+        save(pd.DataFrame(recs), tdir / "metrics_per_split.csv")  # after each set; other sets already saved are kept
     print("saved", tdir / "metrics_per_split.csv")
+
+
+def save(new, path):
+    if Path(path).exists():
+        old = pd.read_csv(path)
+        new = pd.concat([old[~old.set.isin(new.set.unique())], new], ignore_index=True)
+    new.to_csv(path, index=False)

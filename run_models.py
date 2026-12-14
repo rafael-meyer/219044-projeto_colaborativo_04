@@ -3,7 +3,7 @@
 Default task: tmc — the project's main pipeline (src/tmc.py). TMC = SRQ-20 >= 7 (target_cmd), classification.
 Models: Linear (logistic), RandomForest, XGBoost, LightGBM, CatBoost, MLP (tuned inside the training fold),
 TabPFN v2 and TabICL (no tuning, run only if their weights are available offline). Decision threshold chosen
-in the training fold (Youden). Variable sets: B23 = digital only (research question), B123 = all blocks.
+in the training fold (Youden). Variable sets: B23 = digital only (research question), B123 = all blocks, B23i = B23 + perception count (final).
 Splits: 25 random (stratified 5-fold x 5 seeds) + state + period.
 Outputs: results/tmc/predictions_<set>.jsonl and results/tables/tmc/metrics_per_split.csv.
 
@@ -38,7 +38,7 @@ def main():
     ap.add_argument("--task", choices=["tmc", *TEST_TASKS], default="tmc", help="default: tmc (main pipeline)")
     ap.add_argument("--data", default="data/processed/data_clean2_no_nan.csv")
     ap.add_argument("--blocks", default="src/teste/blocos_sem_horas.csv")
-    ap.add_argument("--sets", nargs="+", default=["B23", "B123"], choices=["B23", "B123"])
+    ap.add_argument("--sets", nargs="+", default=["B23", "B123", "B23i"], choices=["B23", "B123", "B23i"])
     ap.add_argument("--models", nargs="+",
                     default=["Linear", "RandomForest", "XGBoost", "LightGBM", "CatBoost", "MLP", "TabPFN", "TabICL"])
     ap.add_argument("--n-iter", type=int, default=10, help="hyper-parameter combinations per tuned model")

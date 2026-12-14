@@ -26,11 +26,12 @@ from sklearn.preprocessing import StandardScaler  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "teste"))
-from tmc import SETS  # noqa: E402
+from tmc import PERC, SETS  # noqa: E402
 from run_blocks import load  # noqa: E402
 
 METRICS = ["roc_auc", "balanced_accuracy", "sensitivity", "specificity", "f1", "brier"]
-SET_LABEL = {"B23": "só digital (hábitos + percepções)", "B123": "todos os blocos"}
+SET_LABEL = {"B23": "só digital (hábitos + percepções)", "B123": "todos os blocos",
+             "B23i": "só digital + índice das percepções (modelo final)"}
 
 
 def boot_ci(x, n=5000, seed=0):
@@ -45,7 +46,7 @@ def holm(p):
     return adj
 
 
-def main(data, blocks, final_set="B23", out_dir="results"):
+def main(data, blocks, final_set="B23i", out_dir="results"):
     tdir, fdir, rdir = Path(out_dir) / "tables/tmc", Path(out_dir) / "figures/tmc", Path(out_dir) / "tmc"
     fdir.mkdir(parents=True, exist_ok=True)
     d = pd.read_csv(tdir / "metrics_per_split.csv")
@@ -104,13 +105,17 @@ def main(data, blocks, final_set="B23", out_dir="results"):
     X0, targets, _, _ = load(data, blocks)
     bl = pd.read_csv(blocks)
     cols = [v for v, b in zip(bl.iloc[:, 0], bl.iloc[:, 1]) if b in SETS[final_set] and v in X0.columns]
-    X, y = X0[cols], targets["srq"].astype(int)
+    X, y = X0[cols].copy(), targets["srq"].astype(int)
+    if final_set == "B23i":
+        X["perc_count"] = X[PERC].sum(axis=1)
+        cols = cols + ["perc_count"]
     gs = GridSearchCV(make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(max_iter=3000)),
                       {"logisticregression__C": list(np.logspace(-3, 2, 20))}, scoring="roc_auc",
                       cv=StratifiedKFold(5, shuffle=True, random_state=11)).fit(X, y)
     pipe = gs.best_estimator_
     coef = pipe[-1].coef_[0]
     block_of = dict(zip(bl.iloc[:, 0], bl.iloc[:, 1]))
+    block_of["perc_count"] = 3
     cdf = pd.DataFrame(dict(variable=cols, block=[{1: "sociodemographic", 2: "habits", 3: "perceptions"}[block_of[c]] for c in cols],
                             std_coef=coef, odds_ratio_per_sd=np.exp(coef))).sort_values("std_coef", key=abs, ascending=False)
     cdf.round(4).to_csv(tdir / "final_model_coefficients.csv", index=False)
@@ -123,7 +128,7 @@ def main(data, blocks, final_set="B23", out_dir="results"):
     share_block = sh.groupby("block").share.sum().round(3).to_dict()
 
     # Methods:
-    # 1. Final model: logistic regression on the digital-only set, fitted on all 298 people (C chosen by stratified 5-fold CV).
+    # 1. Final model: logistic regression on the digital-only set plus the perception count, fitted on all 298 people (C chosen by stratified 5-fold CV).
     # 2. Predictors standardized after median imputation; SHAP values of a linear model = coefficient x (value - mean), in log-odds.
     # 3. Bars: mean |SHAP| per predictor (top 15), coloured by block.
     top = sh.head(15).iloc[::-1]

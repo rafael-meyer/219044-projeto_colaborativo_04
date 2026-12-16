@@ -1,0 +1,212 @@
+%% Draft manuscript - Elsevier elsarticle template (Overleaf: set compiler to pdfLaTeX).
+%% Reporting follows TRIPOD+AI (see tripod_ai_checklist.md).
+%% Comments marked TODO are for the group; remove them before submission.
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\linenumbers
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\journal{Target journal (to be defined)}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Digital media indicators and common mental disorder: a machine-learning study on an open Brazilian dataset}
+
+\author[ufjf]{Igor Lima}
+\author[ufjf]{Luciana Fernandes}
+\author[ufjf]{Rafael Welerson Sott Meyer}
+\affiliation[ufjf]{organization={Graduate Program in Computational Modeling (PGMC), Federal University of Juiz de Fora (UFJF)},
+            city={Juiz de Fora},
+            state={MG},
+            country={Brazil}}
+%% TODO: corresponding author and e-mail
+
+\begin{abstract}
+\textbf{Background:} Problematic use of social media and streaming services has been associated with psychological distress, but it is unclear whether digital indicators alone can identify individuals at risk.
+\textbf{Objective:} To assess how well machine-learning models trained exclusively on digital indicators (media-use habits, self-image and parasocial interactions) discriminate adults screening positive for common mental disorder (CMD).
+\textbf{Methods:} We used an open Brazilian dataset collected online in 2020 (n = 298 after cleaning; CMD defined as SRQ-20 $\geq$ 7, prevalence 54\%). Eight models were compared: logistic regression, random forest, XGBoost, LightGBM, CatBoost, a multilayer perceptron, and two tabular foundation models (TabPFN and TabICL). Performance was estimated with repeated stratified 5-fold cross-validation (25 splits) and with out-of-distribution splits across states and collection periods. Decision thresholds were chosen inside each training fold (Youden's J).
+\textbf{Results:} The best model was a regularised logistic regression with 25 digital indicators plus a perception count (AUC 0.772, 95\% CI 0.744--0.799; balanced accuracy 0.738; sensitivity 0.66; specificity 0.82), stable across states (AUC 0.754) and periods (0.758). Habits alone discriminated poorly (AUC 0.642). Removing the two perceptions closest to SRQ-20 symptoms lowered the AUC to 0.729 but kept discrimination acceptable. The foundation models matched but did not outperform logistic regression.
+\textbf{Conclusions:} Digital indicators discriminate CMD with acceptable but modest performance, driven mainly by self-image and emotional relationship with media rather than time of use. Simple, well-calibrated models suffice for this kind of small survey dataset.
+\end{abstract}
+
+\begin{keyword}
+common mental disorder \sep SRQ-20 \sep social media \sep streaming \sep machine learning \sep tabular foundation models
+\end{keyword}
+
+\end{frontmatter}
+
+%% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+%% TODO (group): expand to 3-5 paragraphs with the literature you choose. Suggested flow:
+%% (1) burden of common mental disorders in Brazil; (2) evidence linking social media and
+%% streaming use to distress (e.g. \cite{keles2020}); (3) prediction with machine learning on
+%% small tabular survey data and the debate on whether complex models beat logistic regression
+%% \cite{christodoulou2019,grinsztajn2022}, including tabular foundation models
+%% \cite{hollmann2025,qu2025}; (4) gap and aim.
+
+Common mental disorders (CMD) --- depressive, anxiety and somatic symptoms below the threshold of a specific diagnosis --- are frequent in the Brazilian population and are commonly screened with the Self-Reporting Questionnaire (SRQ-20) \cite{mari1986}. The intensive use of social media and streaming services has been associated with psychological distress \cite{keles2020}, and a recent Brazilian cross-sectional study found associations between CMD and both media-use habits and perceptions about media use \cite{oliveira2025}.
+
+Association, however, does not imply that such indicators can \emph{discriminate} individuals at risk. Predictive modelling on small survey datasets also raises a methodological question: whether flexible models, including recent tabular foundation models \cite{hollmann2025,qu2025}, improve on logistic regression, which often performs equally well in clinical prediction \cite{christodoulou2019}.
+
+\textbf{Aim.} We asked to what extent machine-learning models trained \emph{exclusively} on digital indicators --- media-use habits, self-image and parasocial interactions --- can discriminate adults screening positive for CMD. We hypothesised that digital habits and parasocial bonds carry enough predictive information to identify CMD.
+
+%% =====================================================================
+\section{Methods}
+\label{sec:methods}
+
+Reporting follows the TRIPOD+AI statement \cite{collins2024}.
+
+\subsection{Data source and participants}
+We reanalysed the open dataset of Oliveira et al. \cite{oliveira2025,oliveira2025data} (SciELO Data, CC BY 4.0), an online cross-sectional survey of Brazilian adults collected in 2020. The raw file has 319 responses. We removed 16 repeated submissions (identical answers except for the submission time), one participant younger than 18 years and four records with internally inconsistent answers. Physically impossible values (e.g.\ more than 24 h of streaming per day) were set to missing. The final dataset has 298 participants. \todo{confirm with the group the exact cleaning rules applied manually and list them in a supplementary table.}
+
+\subsection{Outcome}
+CMD was defined as an SRQ-20 score $\geq 7$ \cite{mari1986}. 162 of the 298 participants (54.4\%) screened positive. SRQ-20 items were never used as predictors.
+
+\subsection{Predictors}
+Predictors were grouped into three blocks: (i) sociodemographic (8 variables); (ii) media-use habits (20 variables: social networks used, daily time on social media, maximum time offline, streaming days and hours, episodes watched in a row and preferred genres); and (iii) perceptions (5 binary variables: dissatisfaction with oneself, concern with appearance, anxiety when offline, parasocial bond with characters and sadness at the end of a series). Weekly study/work hours were excluded because their unit (per day or per week) was ambiguous. The loneliness scale (UCLA) \cite{russell1996} was not used.
+
+The main predictor set (\emph{digital only}) contains blocks (ii) and (iii) plus a \emph{perception count} (number of perceptions endorsed, 0--5), computed row by row and therefore without information leakage. Sociodemographic variables were used only for comparison.
+
+\subsection{Models}
+We compared logistic regression with L2 regularisation, random forest, XGBoost \cite{chen2016}, LightGBM, CatBoost and a multilayer perceptron, implemented with scikit-learn \cite{pedregosa2011} and the respective libraries. Their hyper-parameters were tuned by randomised search (10 combinations, inner stratified 3-fold cross-validation, ROC-AUC) inside each training fold. Two tabular foundation models, TabPFN v2 \cite{hollmann2025} and TabICL \cite{qu2025}, were used without tuning. CARTE \cite{kim2024} was not included because its advantage relies on textual cell values, absent from this fully coded dataset, and it requires a language model of about 7 GB. Missing values were imputed with the median fitted on the training fold.
+
+\subsection{Validation and decision threshold}
+Performance was estimated with stratified 5-fold cross-validation repeated with five seeds (25 splits). Generalisation was assessed with two out-of-distribution designs, each run in both directions: São Paulo versus other states, and March--April 2020 versus May 2020 onwards.
+
+For each model and split, the decision threshold maximising Youden's J \cite{youden1950} was chosen on out-of-fold probabilities from an inner 5-fold cross-validation of the training fold and then applied to the test fold. The test fold was never used to choose any parameter.
+
+\subsection{Statistical analysis}
+We report the mean over splits of ROC-AUC, balanced accuracy, sensitivity and specificity, with 95\% bootstrap confidence intervals of the mean. Models were compared with the Friedman test and paired Wilcoxon tests against the best model, with Holm correction \cite{holm1979,demsar2006}.
+
+\subsection{Explainability and sensitivity analyses}
+The final model was refitted on all participants, and its predictors were ranked by mean absolute SHAP value \cite{lundberg2017}; for a linear model this equals the coefficient times the deviation from the mean. Because two perceptions (anxiety when offline and dissatisfaction with oneself) resemble SRQ-20 symptoms, we refitted the model without them, recomputing the perception count with the remaining three.
+
+\subsection{Software and reproducibility}
+All analyses were run in Python. Code, processed data and results are available in the project repository \todo{insert repository URL}; the pipeline is run with \texttt{read\_data.py}, \texttt{run\_models.py} and \texttt{analyze\_results.py}.
+
+%% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Contribution of each group of predictors}
+Table~\ref{tab:sets} shows the performance of logistic regression with different predictor sets. Habits alone discriminated poorly (AUC 0.642). Adding the five perceptions raised the AUC to 0.764, and the perception count raised the balanced accuracy from 0.722 to 0.738. Adding sociodemographic variables slightly increased the AUC (0.782) but not the balanced accuracy (0.713). The same pattern held for all models (Fig.~\ref{fig:sets}).
+
+\begin{table}[H]
+\centering
+\caption{Logistic regression with different predictor sets (mean of 25 splits; threshold chosen in the training fold).}
+\label{tab:sets}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xcc}
+\toprule
+Predictor set & ROC-AUC & Balanced accuracy \\
+\midrule
+Habits only (20) & 0.642 & 0.614 \\
+Habits + 3 non-symptom-like perceptions + count (24) & 0.729 & 0.674 \\
+Habits + 5 perceptions (25) & 0.764 & 0.722 \\
+\textbf{Habits + 5 perceptions + count (26, final)} & \textbf{0.772} & \textbf{0.738} \\
+All blocks, incl.\ sociodemographic (33) & 0.782 & 0.713 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig_feature_sets.pdf}
+\caption{ROC-AUC of seven models by predictor set (mean of 25 splits; error bars: 95\% bootstrap CI). Dashed lines: chance (0.5) and acceptable discrimination (0.7).}
+\label{fig:sets}
+\end{figure}
+
+\subsection{Model comparison}
+With the final predictor set, logistic regression and TabPFN had the highest AUC (0.772 and 0.775; Holm-adjusted $p = 0.52$), and logistic regression had the highest balanced accuracy (Table~\ref{tab:models}, Fig.~\ref{fig:models}). Logistic regression outperformed TabICL, XGBoost, CatBoost, LightGBM and the multilayer perceptron in balanced accuracy (Holm-adjusted $p < 0.01$); the differences with random forest and TabPFN were borderline ($p = 0.06$). Choosing the threshold in the training fold raised the balanced accuracy of logistic regression from 0.57 (threshold 0.5) to 0.72; ensembles, interaction terms and L1 feature selection did not improve performance.
+
+\begin{table}[H]
+\centering
+\caption{Performance of the eight models with the final predictor set. Random: mean of 25 cross-validation splits (95\% bootstrap CI). State and period: out-of-distribution AUC (mean of both directions).}
+\label{tab:models}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Model & AUC (95\% CI) & Bal.\ acc. & Sens. & Spec. & AUC state & AUC period \\
+\midrule
+TabPFN & 0.775 (0.749--0.800) & 0.726 & 0.63 & 0.82 & 0.780 & 0.737 \\
+\textbf{Logistic regression} & 0.772 (0.744--0.799) & \textbf{0.738} & 0.66 & 0.82 & 0.754 & \textbf{0.758} \\
+TabICL & 0.763 (0.736--0.789) & 0.716 & 0.61 & 0.82 & 0.762 & 0.721 \\
+Random forest & 0.755 (0.730--0.779) & 0.713 & 0.60 & 0.82 & 0.758 & 0.724 \\
+CatBoost & 0.742 (0.718--0.766) & 0.704 & 0.60 & 0.81 & 0.748 & 0.713 \\
+XGBoost & 0.738 (0.713--0.763) & 0.693 & 0.56 & 0.83 & 0.736 & 0.721 \\
+LightGBM & 0.728 (0.702--0.752) & 0.674 & 0.54 & 0.81 & 0.725 & 0.704 \\
+MLP & 0.713 (0.671--0.749) & 0.638 & 0.56 & 0.72 & 0.683 & 0.698 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig_models.pdf}
+\caption{ROC-AUC and balanced accuracy of the eight models with the final predictor set (mean of 25 splits; error bars: 95\% bootstrap CI).}
+\label{fig:models}
+\end{figure}
+
+\subsection{Predictor importance}
+In the final model, the six perception variables (five perceptions and their count) accounted for 54\% of the total mean absolute SHAP value, and the 20 habits for 46\% (Fig.~\ref{fig:shap}). The most important predictors were the perception count (12.5\%), dissatisfaction with oneself (11.5\%), concern with appearance (9.6\%), anxiety when offline (9.2\%) and use of Twitter (7.9\%). All perceptions were associated with higher predicted risk.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/fig_shap.pdf}
+\caption{Mean absolute SHAP values (log-odds) of the 15 most important predictors in the final logistic regression. Red: perceptions; blue: habits.}
+\label{fig:shap}
+\end{figure}
+
+\subsection{Sensitivity analysis}
+Without anxiety when offline and dissatisfaction with oneself, the AUC of logistic regression fell from 0.774 to 0.729 (difference $-0.045$, 95\% CI $-0.057$ to $-0.033$) and the balanced accuracy from 0.740 to 0.674. Discrimination remained acceptable and generalised across states (0.720) and periods (0.721), well above habits alone (0.642). The remaining perceptions therefore account for about two thirds of the gain of perceptions over habits.
+%% Note: in this analysis the reference model gives AUC 0.774 (full C grid) instead of 0.772 (randomised search); comparisons are made within the same script.
+
+%% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+%% TODO (group): expand and connect with the literature.
+Digital indicators discriminated CMD with acceptable but modest performance. The hypothesis was only partly supported: predictive information came mainly from self-image and the emotional relationship with media, whereas media-use habits alone performed poorly. This is consistent with the view that how people relate to media matters more than how much they use it \cite{keles2020}. A more accurate statement of our finding is that digital indicators --- especially self-image and emotional relationship with media --- discriminate CMD, whereas usage habits alone do not.
+
+Logistic regression matched or outperformed tree ensembles, a neural network and two tabular foundation models. With about 240 training participants per split and a largely additive signal, flexible models gain little and are more prone to overfitting, in line with comparisons in clinical prediction \cite{christodoulou2019}. Even TabPFN, designed for small datasets \cite{hollmann2025}, only matched it. Choosing the decision threshold in the training data mattered more than the choice of algorithm.
+
+\subsection{Limitations}
+First, the sample is small, online and non-probabilistic, collected early in the COVID-19 pandemic, with a high prevalence of CMD (54\%). Second, the cross-sectional design allows association, not causation. Third, perceptions and symptoms were measured in the same self-report questionnaire; the sensitivity analysis reduces, but does not remove, concerns of shared-method bias. Fourth, the final model was selected by cross-validation after several comparisons on the same splits, without an untouched test set, so its performance may be slightly optimistic. Fifth, the SRQ-20 cut-off used by the original authors and the unit of the excluded study/work hours could not be confirmed. Finally, the performance reached is not sufficient for individual screening.
+
+%% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+Machine-learning models trained only on digital indicators discriminated adults screening positive for CMD with acceptable but modest performance (AUC 0.77; balanced accuracy 0.74). The signal came mainly from self-image and the emotional relationship with media rather than from time of use. A regularised logistic regression with a decision threshold chosen in the training data was the best model, and tabular foundation models offered no advantage on this small survey dataset.
+
+%% =====================================================================
+\section*{Data and code availability}
+The raw data are openly available at SciELO Data (\url{https://doi.org/10.48331/SCIELODATA.F7C0LM}). Processed data, code and all results are available at \todo{insert repository URL}.
+
+\section*{Declaration of competing interest}
+The authors declare no competing interests.
+
+\section*{Acknowledgements}
+\todo{Course (Introdução à Ciência de Dados, PGMC/UFJF), professor and international expert.}
+
+\section*{Declaration of generative AI use}
+\todo{Describe, as the target journal requires, the use of AI assistants in analysis and writing.}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}
